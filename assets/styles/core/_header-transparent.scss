@@ -15,18 +15,23 @@ body.header-transparent {
 
 		// Čtyřbarevný proužek zůstává vidět i u průhledné hlavičky (mění se jen pozadí).
 
-		// Značka + hamburger nad hero = bílé
+		// Značka, košík a hamburger nad hero = bílé
 		.site-title a,
 		.site-description {
 			color: #fff;
 		}
 
-		.menu-toggle {
+		.menu-toggle,
+		.header-cart .wc-block-mini-cart__button {
 			color: #fff;
 		}
 
-		// Odkazy nav bílé jen na desktopu (na mobilu jsou v drawru → tmavé)
+		// Odkazy nav a lupa bílé jen na desktopu (na mobilu jsou v drawru → tmavé)
 		@media (min-width: $nav-desktop) {
+
+			.header-search__toggle {
+				color: #fff;
+			}
 
 			.main-navigation #primary-menu > li > a {
 				color: #fff;
@@ -60,11 +65,16 @@ body.header-transparent {
 			color: var(--text-muted);
 		}
 
-		.menu-toggle {
+		.menu-toggle,
+		.header-cart .wc-block-mini-cart__button {
 			color: var(--text);
 		}
 
 		@media (min-width: $nav-desktop) {
+
+			.header-search__toggle {
+				color: var(--text);
+			}
 
 			.main-navigation #primary-menu > li > a {
 				color: var(--text);
