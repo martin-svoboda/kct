@@ -29,6 +29,16 @@ Nápověda pro správce webu je na https://napoveda.sokct.cz.
 Podrobněji, s obrázky a odkazy, totéž popisuje
 https://napoveda.sokct.cz/spravce/zmeny-v-sablone/.
 
+= 2.4.2 =
+
+* Písma se načítají přímo z webu, ne z Googlu.
+* Přihláška vysvětluje, proč je potřeba rodné číslo, a odkazuje na zásady ochrany osobních údajů.
+* Na platební stránce se souhlasí jen se stanovami; kdo přihlašuje víc lidí, potvrdí, že o tom vědí.
+* Další přihlášené osoby dostanou e-mail, že v přihlášce jsou.
+* Průkaz ZTP je v přihlášce výslovně nepovinný a název položky v objednávce už neprozradí slevu.
+* Po zrušení nebo vrácení zaplacené objednávky se údaje z přihlášky po 60 dnech smažou.
+* Export a výmaz osobních údajů ve WordPressu počítají i s přihláškami.
+
 = 2.4.1 =
 
 * Plugin vyžaduje PHP 8.1. Dosud uváděl 8.0, na které nefunguje.

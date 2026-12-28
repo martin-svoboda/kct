@@ -16,6 +16,23 @@ Historie začíná u verze 2.0.0, kterou se šablona začala vydávat veřejně.
 Předchozí vydání vznikala jen pro weby provozované přímo autorem šablony a
 zpětně se nedoplňují — všechno, co uměla, je součástí verze 2.0.0.
 
+## 2.4.2 — 28. 12. 2026
+
+- **Písma se načítají přímo z webu**, ne z Googlu. Vzhled se nemění. Pokud
+  Google Fonts zmiňujete v zásadách ochrany osobních údajů, můžete je vypustit.
+
+- **Přihláška vysvětluje, proč je potřeba rodné číslo**, a odkazuje na zásady
+  ochrany osobních údajů. Na platební stránce se souhlasí jen se stanovami. Kdo
+  přihlašuje víc lidí, potvrdí, že o tom vědí, a ti s vlastním e-mailem dostanou
+  zprávu. Viz [Členství](/funkce/clenstvi/).
+
+- **Průkaz ZTP je výslovně nepovinný** a název položky v objednávce už
+  neprozradí slevu.
+
+- **Údaje z přihlášky se smažou i po vrácení peněz**, 60 dní po zrušení nebo
+  vrácení objednávky. Počítají s nimi také nástroje WordPressu pro export
+  a výmaz osobních údajů.
+
 ## 2.4.1 — 28. 12. 2026
 
 - **Plugin vyžaduje PHP 8.1.** Dosud uváděl 8.0, na které nefunguje.
