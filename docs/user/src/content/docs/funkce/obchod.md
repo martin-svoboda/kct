@@ -64,7 +64,8 @@ objednávky a fakturační adresu, případně i doručovací.
 
 U převodu, který ještě není zaplacený, jsou nad nimi platební údaje: částka,
 číslo účtu a variabilní symbol, každý s tlačítkem *Kopírovat*. Variabilní
-symbol je číslo objednávky. QR kód vedle nich přidá WPify Woo se zapnutým
+symbol je číslo objednávky. Číslo účtu i symbol dostane zákazník také e-mailem.
+QR kód vedle nich přidá WPify Woo se zapnutým
 modulem QR platba, nastavený stejně jako u
 [členských přihlášek](/funkce/clenstvi/#platby). Zprávu pro příjemce do QR kódu
 bere z poznámky v nastavení QR platby.
