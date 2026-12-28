@@ -141,7 +141,8 @@ Heslo předávejte jinak než e-mailem. Když zpracovatel skončí, smažte jeho
 v nastavení e-mailu — přestanou mu platit i dřív poslané odkazy — a změňte heslo.
 
 Kdo účet na webu mít má, najde přihlášky v **KČT → Přihlášky**. Vidí je
-administrátor a role *Evidence členů*, která nesmí na webu nic jiného.
+administrátor a role *Evidence členů*, která nesmí na webu nic jiného. Z přihlášky
+vede odkaz na objednávku v obchodě a z objednávky zpátky na přihlášku.
 
 ## Co web hlídá sám
 

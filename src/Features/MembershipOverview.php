@@ -8,6 +8,7 @@ use Kct\Membership\Config;
 use Kct\Membership\ReviewPresenter;
 use Kct\Models\MembershipModel;
 use Kct\Repositories\MembershipRepository;
+use WC_Order;
 
 /**
  * KČT → Přihlášky: výpis a detail pro toho, kdo má účet na webu.
@@ -31,6 +32,7 @@ class MembershipOverview {
 	public function setup(): void {
 		if ( $this->config->is_set_up() ) {
 			add_action( 'admin_menu', array( $this, 'add_page' ) );
+			add_action( 'woocommerce_admin_order_data_after_order_details', array( $this, 'link_from_order' ) );
 		}
 	}
 
@@ -86,7 +88,9 @@ class MembershipOverview {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- jen hláška po akci.
 			$result = sanitize_key( wp_unslash( $_GET[ ReviewPresenter::RESULT_ARG ] ?? '' ) );
 
-			printf( '<p><a href="%s">%s</a></p>', esc_url( self::url() ), esc_html__( '← Zpět na přihlášky', 'kct' ) );
+			printf( '<p><a href="%s">%s</a>', esc_url( self::url() ), esc_html__( '← Zpět na přihlášky', 'kct' ) );
+			$this->link_to_order( $application );
+			echo '</p>';
 			echo '<style>.kct-review table{max-width:46rem;width:100%;background:#fff;border-collapse:collapse}.kct-review th,.kct-review td{padding:.4rem .6rem;border:1px solid #dcdcde;text-align:left}.kct-review__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.kct-review__notice{padding:.6rem 1rem;border-left:4px solid #00a32a;background:#fff}.kct-review__notice--error{border-color:#d63638}</style>';
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- šablona si výstup escapuje sama.
 			echo $this->presenter->render( $application, self::url( array( self::ID_ARG => $application->id ) ), $result );
@@ -95,6 +99,29 @@ class MembershipOverview {
 		}
 
 		echo '</div>';
+	}
+
+	/** Odkaz na přihlášku v údajích objednávky. */
+	public function link_from_order( WC_Order $order ): void {
+		$application = current_user_can( Membership::CAPABILITY ) ? $this->applications->find_by_order( $order ) : null;
+
+		if ( $application ) {
+			printf(
+				'<p class="form-field form-field-wide"><a href="%s">%s</a></p>',
+				esc_url( self::url( array( self::ID_ARG => $application->id ) ) ),
+				esc_html__( 'Členská přihláška', 'kct' )
+			);
+		}
+	}
+
+	/** Role Evidence členů objednávky neotevře, odkaz jí proto nepatří. */
+	private function link_to_order( MembershipModel $application ): void {
+		// phpcs:ignore WordPress.WP.Capabilities.Unknown -- oprávnění WooCommerce.
+		$order = current_user_can( 'edit_shop_orders' ) ? $this->applications->order( $application ) : null;
+
+		if ( $order ) {
+			printf( ' | <a href="%s">%s</a>', esc_url( $order->get_edit_order_url() ), esc_html__( 'Objednávka v obchodě', 'kct' ) );
+		}
 	}
 
 	private function render_list(): void {
