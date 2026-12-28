@@ -3,7 +3,8 @@
 namespace Kct\Membership;
 
 /**
- * Stav zpracování přihlášky. Se stavem platby nesouvisí — ten patří objednávce.
+ * Stav zpracování přihlášky. Jestli je zaplaceno, ví objednávka; její stav po
+ * zaplacení se naopak řídí tímhle, viz Applications::paid_status().
  */
 final class State {
 	const NEW        = 'new';

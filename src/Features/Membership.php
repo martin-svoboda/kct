@@ -88,6 +88,8 @@ class Membership {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_payment_styles' ) );
 		add_action( 'template_redirect', array( $this->review_page, 'maybe_render' ), 0 );
 		add_filter( 'woocommerce_email_classes', array( $this, 'add_email' ) );
+		add_filter( 'woocommerce_payment_complete_order_status', array( $this, 'status_after_payment' ), 10, 3 );
+		add_action( 'woocommerce_before_order_object_save', array( $this, 'keep_order_status' ) );
 		add_action( 'woocommerce_order_status_changed', array( $this, 'order_status_changed' ), 10, 4 );
 		add_filter( 'woocommerce_available_payment_gateways', array( $this, 'hide_cash_on_delivery' ) );
 		add_filter( 'woocommerce_coming_soon_exclude', array( $this, 'show_payment_when_coming_soon' ) );
@@ -462,6 +464,48 @@ class Membership {
 		$emails[ MemberEmail::KEY ]    = new MemberEmail();
 
 		return $emails;
+	}
+
+	/**
+	 * Zaplacená přihláška čeká na zápis. WooCommerce by ji rovnou dokončilo,
+	 * protože v objednávce není zboží k odeslání.
+	 *
+	 * @param string        $status
+	 * @param int           $order_id
+	 * @param WC_Order|null $order
+	 */
+	public function status_after_payment( $status, $order_id, $order = null ): string {
+		return OrderFactory::is_membership( $order ) ? 'processing' : (string) $status;
+	}
+
+	/**
+	 * Stav zaplacené objednávky drží podle přihlášky, ať ho mění kdokoli.
+	 *
+	 * Ještě před uložením, aby plátci i zpracovatelům odešly e-maily až ke
+	 * správnému stavu.
+	 */
+	public function keep_order_status( WC_Order $order ): void {
+		if ( ! isset( $order->get_changes()['status'] ) || ! $order->has_status( array( 'processing', 'completed' ) ) ) {
+			return;
+		}
+
+		$status = $this->applications->paid_status( $order );
+
+		if ( null === $status || $order->has_status( $status ) ) {
+			return;
+		}
+
+		$order->set_status( $status, false );
+
+		if ( 'processing' === $status ) {
+			$order->set_date_completed( null );
+		}
+
+		$order->add_order_note(
+			'processing' === $status
+				? __( 'Objednávka je ve stavu „Zpracovává se“, dokud zpracovatel v přihlášce nepotvrdí zápis do evidence KČT. Pak se dokončí sama.', 'kct' )
+				: __( 'Objednávka zůstává dokončená, členství je zapsané v evidenci KČT.', 'kct' )
+		);
 	}
 
 	/**

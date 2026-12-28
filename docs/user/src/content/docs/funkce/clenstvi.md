@@ -137,6 +137,20 @@ platby, který plátce zvolil, aby bylo jasné, kde platbu hledat. Podle stavu n
 - **Zrušit přihlášku** — smaže údaje a zruší objednávku. Přijaté peníze je
   potřeba vrátit ručně.
 
+Stav objednávky v obchodě odpovídá tomu, kde přihláška je:
+
+| Přihláška | Stav objednávky |
+|---|---|
+| Zájemce nedokončil platbu | *Čeká na platbu* |
+| Čeká se na převod | *Čeká na vyřízení* |
+| Zaplaceno, zbývá zapsat do evidence | *Zpracovává se* |
+| Zapsáno v evidenci | *Dokončeno* |
+| Zrušeno | *Zrušena* |
+
+Na *Dokončeno* se objednávka přepne sama tlačítkem **Zapsáno v evidenci**. Když ji
+v obchodě dokončíte dřív, web ji vrátí na *Zpracovává se* a připíše k ní proč.
+E-mail o dokončení plátci nechodí.
+
 Heslo předávejte jinak než e-mailem. Když zpracovatel skončí, smažte jeho adresu
 v nastavení e-mailu — přestanou mu platit i dřív poslané odkazy — a změňte heslo.
 
@@ -164,7 +178,8 @@ z účtu s objednávkami WooCommerce. Jakmile objednávku označí za zaplacenou
 zpracovatelé dostanou e-mail, že mohou zapisovat. Pluginy pro jednotlivé banky
 najdete v katalogu WordPressu.
 
-Plugin musí objednávku přepnout do stavu *Zpracovává se* nebo *Dokončeno*. Jiný
+Plugin musí objednávku přepnout do stavu *Zpracovává se* nebo *Dokončeno*, web ji
+pak drží na *Zpracovává se* až do zápisu. Jiný
 stav, třeba vlastní „Zaplaceno bankou“, web za zaplacení nepovažuje: zpracovatelé
 e-mail nedostanou a přihláška se může po 60 dnech zrušit jako nezaplacená.
 
@@ -187,6 +202,7 @@ i s otevřenými přihláškami. Výmaz zruší nezaplacenou přihlášku plátc
 ohlásí k ručnímu vyřízení. Objednávky maže WooCommerce, jen když to povolíte ve
 **WooCommerce → Nastavení → Účty & Soukromí**. Tam se nastavuje i doba, po které
 se staré objednávky zbaví osobních údajů. Dokud ji nevyplníte, zůstávají napořád.
+Přihlášek se týká lhůta pro dokončené objednávky.
 
 Pole *Ulice*, *Číslo popisné* a *Obec* nabízejí adresy z registru adres RÚIAN,
 který vede ČÚZK. Prohlížeč zájemce mu posílá ulici, čísla domu a obec nebo PSČ,

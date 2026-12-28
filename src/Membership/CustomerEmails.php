@@ -49,6 +49,7 @@ class CustomerEmails {
 		add_filter( 'woocommerce_email_subject_customer_invoice_paid', array( $this, 'subject' ), 10, 3 );
 		add_filter( 'woocommerce_email_heading_customer_invoice_paid', array( $this, 'heading' ), 10, 3 );
 
+		add_filter( 'woocommerce_email_enabled_customer_completed_order', array( $this, 'skip_completed' ), 10, 2 );
 		add_filter( 'wc_get_template', array( $this, 'template' ), 10, 3 );
 		add_action( 'woocommerce_email_before_order_table', array( $this, 'intro' ), 5, 4 );
 
@@ -78,6 +79,17 @@ class CustomerEmails {
 		$text = OrderFactory::is_membership( $order ) ? $this->text( $order, $email ) : null;
 
 		return $text ? $text['heading'] : (string) $heading;
+	}
+
+	/**
+	 * Dokončení objednávky znamená zápis do evidence a tu plátci oznámí průkaz,
+	 * který posílá přímo evidence. O platbě se dozvěděl už dřív.
+	 *
+	 * @param bool  $enabled
+	 * @param mixed $order   V nastavení e-mailů tu objednávka není.
+	 */
+	public function skip_completed( $enabled, $order = null ): bool {
+		return $enabled && ! OrderFactory::is_membership( $order );
 	}
 
 	/**

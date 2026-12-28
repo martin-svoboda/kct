@@ -12,8 +12,10 @@ use WP_Error;
  * Evidence přihlášek: založení a všechno, co s nimi zpracovatel dělá.
  *
  * Údaje členů maže jediná metoda, close(). Stav objednávky ji volá jen
- * u nezaplacené zrušené — zaplacená přihláška se uzavírá výhradně rukou,
- * protože platební pluginy si stavy po zaplacení nastavují samy.
+ * u nezaplacené zrušené — zaplacená přihláška se uzavírá výhradně rukou.
+ *
+ * Zaplacená objednávka se řídí přihláškou: „Zpracovává se“, dokud člen není
+ * v evidenci, „Dokončeno“ až po zápisu.
  */
 class Applications {
 	const ACTION_CONFIRM  = 'confirm';
@@ -129,7 +131,7 @@ class Applications {
 			case self::ACTION_CONFIRM:
 				return $this->confirm_payment( $application, $by );
 			case self::ACTION_REGISTER:
-				return $this->is_paid( $application ) && $this->close( $application, State::REGISTERED, $by );
+				return $this->is_paid( $application ) && $this->register( $application, $by );
 			case self::ACTION_CANCEL:
 				return ! $this->is_paid( $application ) && $this->cancel( $application, $by );
 			case self::ACTION_CANCEL_PAID:
@@ -137,6 +139,19 @@ class Applications {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Stav, který má mít zaplacená objednávka přihlášky.
+	 *
+	 * Zrušené přihlášce ho web neurčuje: peníze, které dorazily pozdě, vyřizuje člověk.
+	 */
+	public function paid_status( WC_Order $order ): ?string {
+		return match ( $this->find_by_order( $order )?->state ) {
+			State::NEW        => 'processing',
+			State::REGISTERED => 'completed',
+			default           => null,
+		};
 	}
 
 	/** Kdo zrovna ručně potvrzuje platbu — tomu se o ní e-mail neposílá. */
@@ -178,6 +193,18 @@ class Applications {
 
 	public function mark_reminded( MembershipModel $application ): void {
 		$this->repository->mark_reminded( $application->id );
+	}
+
+	private function register( MembershipModel $application, string $by ): bool {
+		// Nejdřív přihláška, stav objednávky se podle ní řídí.
+		if ( ! $this->close( $application, State::REGISTERED, $by ) ) {
+			return false;
+		}
+
+		/* translators: %s: e-mail zpracovatele. */
+		$this->order( $application )?->update_status( 'completed', sprintf( __( 'Zápis do evidence KČT potvrdil zpracovatel %s.', 'kct' ), $by ) );
+
+		return true;
 	}
 
 	private function confirm_payment( MembershipModel $application, string $by ): bool {
