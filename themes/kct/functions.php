@@ -212,7 +212,7 @@ function kct_asset_ver( $relative ) {
 function kct_scripts() {
 	$skin = kct_active_skin();
 
-	wp_enqueue_style( 'kct-style', get_stylesheet_uri(), array(), kct_asset_ver( 'style.css' ) ); // style.css (hlavička motivu)
+	wp_enqueue_style( 'kct-style', get_stylesheet_uri(), array(), kct_asset_ver( 'style.css' ) ); // style.css (hlavička motivu a písma)
 	wp_enqueue_style( 'kct-skin', get_stylesheet_directory_uri() . "/{$skin}.css", array( 'kct-style' ), kct_asset_ver( "{$skin}.css" ) );
 
 	// Chování hlavičky (průhledná → podbarvení při scrollu).
@@ -304,6 +304,7 @@ add_filter( 'body_class', function ( $classes ) {
 
 // Editor: náhled bloků ve zvoleném skinu + opravy layoutu editoru (po skinu).
 add_action( 'after_setup_theme', function () {
+	add_editor_style( 'style.css' ); // písma
 	add_editor_style( kct_active_skin() . '.css' );
 	add_editor_style( 'editor-style.css' );
 } );

@@ -45,9 +45,6 @@
 	--h2-size: 44px;
 }
 
-// Fonty
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
 // ── SCSS proměnné → tokeny (zpětná kompatibilita se stávajícími komponentami) ──
 $primary-color:    var(--primary);
 $secondary-color:  var(--text);
