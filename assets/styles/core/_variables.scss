@@ -1,66 +1,66 @@
 // core/_variables.scss
 // ── Sdílené (nezávislé na skinu) + fallbacky tokenů ──
 :root {
-	--font-head: 'Oswald', sans-serif;
-	--font-body: 'Plus Jakarta Sans', sans-serif;
-	--kct-red:    #E4032E;
-	--kct-blue:   #1466B0;
-	--kct-yellow: #FFCC00;
-	--kct-green:  #009640;
+	--font-head: "Oswald", sans-serif;
+	--font-body: "Plus Jakarta Sans", sans-serif;
+	--kct-red: #e4032e;
+	--kct-blue: #1466b0;
+	--kct-yellow: #fc0;
+	--kct-green: #009640;
 
 	// Fallbacky tokenů (skin je přepíše; core díky nim funguje i „nahý")
-	--page-bg:         #dfe3e8;
-	--surface:         #ffffff;
-	--surface-alt:     #f4f6f9;
-	--surface-invert:  #0d1926;
-	--text:            #16202b;
-	--text-muted:      #5c6573;
-	--text-faint:      #667080;
-	--primary:         #0178a3;
-	--primary-contrast:#ffffff;
-	--hero-eyebrow:    #8fd0ff;
-	--line:            #eef1f5;
+	--page-bg: #dfe3e8;
+	--surface: #fff;
+	--surface-alt: #f4f6f9;
+	--surface-invert: #0d1926;
+	--text: #16202b;
+	--text-muted: #5c6573;
+	--text-faint: #667080;
+	--primary: #0178a3;
+	--primary-contrast: #fff;
+	--hero-eyebrow: #8fd0ff;
+	--line: #eef1f5;
 	// Zaoblení — jedna decentní škála (sm/md/lg). Ostatní tokeny z ní vychází,
 	// ať je to konzistentní a spíš lehké než masivní.
-	--radius-sm:       6px;   // chipy, tagy, inputy, drobné ovládání
-	--radius-md:       10px;  // karty, boxy, dropdowny, tlačítka
-	--radius-lg:       12px;  // velké kontejnery / hero
-	--radius-container:var(--radius-lg);
-	--radius-card:     var(--radius-md);
-	--btn-radius:      var(--radius-md);
-	--chip-radius:     var(--radius-sm);
-	--shadow-card:     0 22px 46px -30px rgba(11, 22, 34, .5);
+	--radius-sm: 6px;   // chipy, tagy, inputy, drobné ovládání
+	--radius-md: 10px;  // karty, boxy, dropdowny, tlačítka
+	--radius-lg: 12px;  // velké kontejnery / hero
+	--radius-container: var(--radius-lg);
+	--radius-card: var(--radius-md);
+	--btn-radius: var(--radius-md);
+	--chip-radius: var(--radius-sm);
+	--shadow-card: 0 22px 46px -30px rgba(11, 22, 34, 0.5);
 	// Plovoucí panely (rozbalené menu, vyhledávání v hlavičce) — leží NAD
 	// obsahem, ne v jeho toku, a potřebují proto vlastní token. Oba si dřív
 	// nesly ručně psaný stín, každý o pár pixelů jiný, a skin je nijak ovlivnit
 	// nemohl: v plochém skinu tak panel kropil stín, který ten skin nikde jinde
 	// nemá.
-	--shadow-overlay:  0 20px 44px -24px rgba(11, 22, 34, .55);
-	--hero-size:       88px;
-	--hero-align:      left;
-	--h2-size:         44px;
+	--shadow-overlay: 0 20px 44px -24px rgba(11, 22, 34, 0.55);
+	--hero-size: 88px;
+	--hero-align: left;
+	--h2-size: 44px;
 }
 
 // Fonty
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 // ── SCSS proměnné → tokeny (zpětná kompatibilita se stávajícími komponentami) ──
 $primary-color:    var(--primary);
 $secondary-color:  var(--text);
-$white-color:      #ffffff;
+$white-color:      #fff;
 $light-gray-color: var(--surface-alt);
 $text-color:       var(--text);
 $link-color:       var(--primary);
 $line-color:       var(--line);
 $red-color:    var(--kct-red);
-$blue-color:   #0A55A3;
+$blue-color:   #0a55a3;
 $green-color:  var(--kct-green);
 $yellow-color: var(--kct-yellow);
 $accent-color: var(--kct-yellow);
 
 $roboto-condensed: var(--font-head);
 $primary-font:     var(--font-body);
-$secondary-font:   'Times New Roman', serif;
+$secondary-font:   "Times New Roman", serif;
 
 // Font sizes
 $base-font-size: 16px;
@@ -91,8 +91,9 @@ $container-width: 1440px;
 // Full-width barevný proužek: modrá přes celou šířku + trikolóra (červená/zelená/žlutá)
 // přes kontejner (stejně jako u rozcestníku). Prvek musí být positioned (relative/sticky/fixed).
 @mixin kct-strip($height: 4px) {
+
 	&::before { // modrá full-width
-		content: '';
+		content: "";
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -103,7 +104,7 @@ $container-width: 1440px;
 	}
 
 	&::after { // trikolóra přes kontejner
-		content: '';
+		content: "";
 		position: absolute;
 		top: 0;
 		left: 50%;
@@ -111,10 +112,8 @@ $container-width: 1440px;
 		width: min(100%, #{$container-width});
 		height: $height;
 		z-index: 2;
-		background: linear-gradient(90deg,
-			var(--kct-red) 0 33.333%,
-			var(--kct-green) 33.333% 66.666%,
-			var(--kct-yellow) 66.666% 100%);
+		background:
+ linear-gradient(90deg, var(--kct-red) 0 33.333%, var(--kct-green) 33.333% 66.666%, var(--kct-yellow) 66.666% 100%);
 	}
 }
 
@@ -127,8 +126,9 @@ $container-width: 1440px;
 // $z se předává jen tam, kde jsou nad pozadím poziciované prvky (fotka v <img>);
 // bez něj se pruh řídí pořadím v DOM a schoval by se pod ně.
 @mixin kct-hero-menu-scrim($z: null) {
+
 	body.header-transparent &::before {
-		content: '';
+		content: "";
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -140,10 +140,8 @@ $container-width: 1440px;
 			z-index: $z;
 		}
 
-		background: linear-gradient(180deg,
-			rgba(9, 18, 30, .62) 0%,
-			rgba(9, 18, 30, .28) 45%,
-			rgba(9, 18, 30, 0) 100%);
+		background:
+ linear-gradient(180deg, rgba(9, 18, 30, 0.62) 0%, rgba(9, 18, 30, 0.28) 45%, rgba(9, 18, 30, 0) 100%);
 
 		@media (max-width: $medium-screen) {
 			height: 170px;

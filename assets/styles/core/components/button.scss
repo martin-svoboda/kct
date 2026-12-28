@@ -1,12 +1,17 @@
 // Tlačítka — token-driven (tvar dle --btn-radius: photo/cards pill, magazine hranaté).
 // Jediný zdroj vzhledu tlačítek — třídy (.btn/.button) i nativní (button/submit/search).
-.btn, .button, .wp-element-button,
-button, input[type="button"], input[type="reset"], input[type="submit"],
+.btn,
+.button,
+.wp-element-button,
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
 .wp-block-search__button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: .5em;
+	gap: 0.5em;
 	font-family: var(--font-body);
 	font-weight: 700;
 	font-size: 15px;
@@ -18,20 +23,20 @@ button, input[type="button"], input[type="reset"], input[type="submit"],
 	background-color: var(--primary);
 	color: var(--primary-contrast);
 	border: 1.5px solid transparent;
-	transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+	transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 
 	&:hover {
 		transform: translateY(-2px);
-		filter: brightness(.96);
+		filter: brightness(0.96);
 	}
 
 	// Viz base.scss. U tlačítka je `currentColor` barva jeho textu — u modrého
 	// tlačítka tedy bílá, která by sama na světlé stránce zmizela. Druhý,
 	// ztmavující prsten pod ní ji ukotví; na tmavém pásu zůstane vidět bílá.
 	&:focus-visible {
-		outline: 2px solid currentColor;
+		outline: 2px solid currentcolor;
 		outline-offset: 2px;
-		box-shadow: 0 0 0 4px rgba(9, 16, 26, .35);
+		box-shadow: 0 0 0 4px rgba(9, 16, 26, 0.35);
 	}
 }
 
@@ -43,7 +48,8 @@ button, input[type="button"], input[type="reset"], input[type="submit"],
 }
 
 // Bílé tlačítko na tmavém pozadí (hero / cinematic band)
-.btn--on-dark, .button.white {
+.btn--on-dark,
+.button.white {
 	background-color: #fff;
 	color: var(--surface-invert);
 	border-color: transparent;

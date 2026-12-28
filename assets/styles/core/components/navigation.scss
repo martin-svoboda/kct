@@ -2,10 +2,12 @@
 // vlastní header.scss; barevný stav průhledné hlavičky vlastní _header-transparent.scss.
 // Tento soubor řeší JEN vzhled položek menu a dropdownů.
 .main-navigation {
+
 	#primary-menu {
 		gap: 4px;
 
 		& > li {
+
 			& > a {
 				border-top: 2px solid transparent;
 				padding: 10px 12px;
@@ -20,16 +22,19 @@
 				font-family: var(--font-body);
 				font-weight: 600;
 				font-size: 14px;
-				letter-spacing: .06em;
+				letter-spacing: 0.06em;
 				text-transform: uppercase;
 				color: var(--text);
-				transition: color .14s ease, border-color .14s ease;
+				transition: color 0.14s ease, border-color 0.14s ease;
 			}
 
-			& > a:hover { color: var(--primary); }
+			& > a:hover {
+				color: var(--primary);
+			}
 
 			// ── Dropdown (jen desktop; pod $large-screen je off-canvas drawer) ──
 			& > ul {
+
 				@media (min-width: $large-screen) {
 					position: absolute;
 					top: 100%;
@@ -47,11 +52,11 @@
 					opacity: 0;
 					visibility: hidden;
 					transform: translateY(8px);
-					transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+					transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 
 					// neviditelný můstek přes mezeru, ať hover při přejezdu nepadá
 					&::before {
-						content: '';
+						content: "";
 						position: absolute;
 						top: -14px;
 						left: 0;
@@ -73,10 +78,10 @@
 					}
 					font-weight: 600;
 					line-height: 1.25;
-					letter-spacing: .01em;
+					letter-spacing: 0.01em;
 					text-transform: none;
 					color: var(--text);
-					transition: background .14s ease, color .14s ease;
+					transition: background 0.14s ease, color 0.14s ease;
 
 					&:hover {
 						background: var(--surface-alt);
@@ -86,17 +91,20 @@
 
 				// další úroveň — odsazený seznam (bez šipky, není to flyout)
 				ul {
-					padding-left: .75rem;
+					padding-left: 0.75rem;
 					margin-top: 2px;
 				}
 
-				.menu-item-has-children > a::after { display: none; }
+				.menu-item-has-children > a::after {
+					display: none;
+				}
 			}
 
 			// otevření dropdownu (hover i klávesnice)
 			&:hover > ul,
 			&:focus-within > ul,
 			&.focus > ul {
+
 				@media (min-width: $large-screen) {
 					opacity: 1;
 					visibility: visible;
@@ -106,6 +114,7 @@
 
 			// poslední položka: dropdown zarovnat doprava, ať nevyjede z obrazovky
 			&:last-child > ul {
+
 				@media (min-width: $large-screen) {
 					left: auto;
 					right: 0;
@@ -125,16 +134,16 @@
 
 		// šipka u položek s dětmi (top-level)
 		& > .menu-item-has-children > a::after {
-			content: '';
+			content: "";
 			display: inline-block;
-			border-right: 2px solid currentColor;
-			border-bottom: 2px solid currentColor;
-			width: .42rem;
-			height: .42rem;
-			margin-left: .55rem;
-			opacity: .55;
+			border-right: 2px solid currentcolor;
+			border-bottom: 2px solid currentcolor;
+			width: 0.42rem;
+			height: 0.42rem;
+			margin-left: 0.55rem;
+			opacity: 0.55;
 			transform: translateY(-2px) rotate(45deg);
-			transition: transform .18s ease, opacity .14s ease;
+			transition: transform 0.18s ease, opacity 0.14s ease;
 		}
 
 		& > li:hover > a::after,
@@ -163,6 +172,7 @@
 	// Aktivní položka V DROPDOWNU — označí se SAMOSTATNĚ (dle vlastní stránky),
 	// ne podle nadřazené položky. (Dřív descendant selektor barvil celý submenu.)
 	#primary-menu ul {
+
 		.current-menu-item > a {
 			color: var(--primary);
 			background: var(--surface-alt);
@@ -177,6 +187,7 @@
 }
 
 .site-main {
+
 	& .comment-navigation,
 	& .posts-navigation,
 	& .post-navigation {

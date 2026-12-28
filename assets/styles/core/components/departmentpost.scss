@@ -47,12 +47,14 @@
 		gap: 3rem;
 
 		.entry-content {
+
 			@media (min-width: $medium-screen) {
 				flex: 1;
 			}
 		}
 
 		.department-sidebar {
+
 			@media (min-width: $medium-screen) {
 				max-width: 31%;
 				flex: 0 0 auto;
@@ -72,11 +74,11 @@
 	// Hledání v seznamu — políčko staví skript, viz assets/scripts/plugin.js.
 	.departments-search {
 		display: flex;
-		gap: .5rem;
+		gap: 0.5rem;
 		align-items: center;
 		flex-wrap: wrap;
 		max-width: 520px;
-		margin-bottom: .75rem;
+		margin-bottom: 0.75rem;
 
 		label {
 			font-weight: 600;
@@ -93,7 +95,7 @@
 	// obrazovky řekne, kolik položek zbylo — jinak se seznam tiše zkrátí.
 	.departments-count {
 		margin: 0 0 1rem;
-		font-size: .9rem;
+		font-size: 0.9rem;
 		font-weight: 600;
 		color: var(--text-muted);
 	}

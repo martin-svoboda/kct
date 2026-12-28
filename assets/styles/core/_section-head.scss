@@ -8,18 +8,32 @@
 	font-family: var(--font-head);
 	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: .01em;
+	letter-spacing: 0.01em;
 	line-height: 1.2;
 	margin-top: 0;
 }
 
 // Běžná obsahová hierarchie (H2 < H1 atd.)
-h1.wp-block-heading { font-size: $fs-h1; }
-h2.wp-block-heading { font-size: $fs-h2; }
-h3.wp-block-heading { font-size: $fs-h3; }
-h4.wp-block-heading { font-size: $fs-h4; }
+h1.wp-block-heading {
+	font-size: $fs-h1;
+}
+
+h2.wp-block-heading {
+	font-size: $fs-h2;
+}
+
+h3.wp-block-heading {
+	font-size: $fs-h3;
+}
+
+h4.wp-block-heading {
+	font-size: $fs-h4;
+}
+
 h5.wp-block-heading,
-h6.wp-block-heading { font-size: $fs-h5; }
+h6.wp-block-heading {
+	font-size: $fs-h5;
+}
 
 // Velký sekční nadpis DLE DESIGNU — jen když je nad ním předtitulek (homepage sekce)
 .kct-eyebrow + h1,
@@ -33,12 +47,13 @@ h6.wp-block-heading { font-size: $fs-h5; }
 #secondary,
 .widget-area,
 .event-sidebar {
+
 	.wp-block-heading,
 	.widget-title,
 	.widgettitle {
 		font-size: $fs-h3;
 		line-height: 1.25;
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 }
 
@@ -58,7 +73,7 @@ h6.wp-block-heading { font-size: $fs-h5; }
 	font-family: var(--font-body);
 	font-weight: 800;
 	font-size: 12.5px;
-	letter-spacing: .18em;
+	letter-spacing: 0.18em;
 	text-transform: uppercase;
 	color: var(--primary);
 	margin-bottom: 12px;
@@ -75,16 +90,12 @@ h6.wp-block-heading { font-size: $fs-h5; }
 	display: inline-block;
 	width: 92px;
 	height: 5px;
-	background: linear-gradient(90deg,
-		var(--kct-red)    0    21%,
-		transparent       21%  26%,
-		var(--kct-blue)   26%  47%,
-		transparent       47%  52%,
-		var(--kct-green)  52%  73%,
-		transparent       73%  78%,
-		var(--kct-yellow) 78%  100%);
+	background:
+ linear-gradient(90deg, var(--kct-red)    0    21%, transparent       21%  26%, var(--kct-blue)   26%  47%, transparent       47%  52%, var(--kct-green)  52%  73%, transparent       73%  78%, var(--kct-yellow) 78%  100%);
 
-	span { display: none; } // původní pruhy se nepoužívají, kreslí gradient
+	span {
+		display: none;
+	} // původní pruhy se nepoužívají, kreslí gradient
 }
 
 .section-head {
@@ -100,7 +111,7 @@ h6.wp-block-heading { font-size: $fs-h5; }
 		gap: 12px;
 		font-weight: 800;
 		font-size: 12.5px;
-		letter-spacing: .18em;
+		letter-spacing: 0.18em;
 		text-transform: uppercase;
 		color: var(--primary);
 		margin-bottom: 12px;
@@ -118,7 +129,7 @@ h6.wp-block-heading { font-size: $fs-h5; }
 		font-weight: 700;
 		font-size: var(--h2-size);
 		text-transform: uppercase;
-		letter-spacing: .01em;
+		letter-spacing: 0.01em;
 		margin: 0;
 		color: var(--text);
 	}
@@ -127,7 +138,7 @@ h6.wp-block-heading { font-size: $fs-h5; }
 		font-weight: 700;
 		font-size: 14px;
 		text-transform: uppercase;
-		letter-spacing: .04em;
+		letter-spacing: 0.04em;
 		color: var(--text);
 		border-bottom: 2px solid var(--text);
 		padding-bottom: 3px;

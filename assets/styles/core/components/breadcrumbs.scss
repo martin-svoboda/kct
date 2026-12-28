@@ -61,7 +61,7 @@
 	margin-bottom: 18px;
 	font-size: 11px;
 	font-weight: 600;
-	letter-spacing: .06em;
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: inherit;
 
@@ -88,14 +88,14 @@
 	}
 
 	a {
-		color: currentColor;
+		color: currentcolor;
 		text-decoration: none;
 
 		// Zpětná vazba při hoveru podtržením, ne změnou opacity — ta by
 		// u tmavé (neztlumené) varianty snížila kontrast pod výpočet výš.
 		&:hover {
 			text-decoration: underline;
-			text-decoration-color: currentColor;
+			text-decoration-color: currentcolor;
 			text-underline-offset: 2px;
 		}
 	}
@@ -106,9 +106,10 @@
 	}
 
 	&--muted {
+
 		a,
 		.separator {
-			opacity: .7;
+			opacity: 0.7;
 		}
 
 		a:hover {

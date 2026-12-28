@@ -34,6 +34,7 @@
 		}
 
 		.entry-content {
+
 			@media (min-width: $medium-screen) {
 				flex: 1;
 			}
@@ -88,6 +89,7 @@
 // Stavba je stejná jako u „Dalších ročníků“ akce (.event-series): položka je
 // odkaz přes celou šířku, položky odděluje linka.
 .route-others {
+
 	&__title {
 		margin: 0 0 0.75rem;
 	}

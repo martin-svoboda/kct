@@ -1,15 +1,28 @@
 // SKIN: Časopisový (1b)
-@import '../core/index';
+@import "../core/index";
 
 // Tokeny AŽ ZA core, aby přebily jeho fallbacky.
 :root {
-	--page-bg:#f1efe8; --surface:#fbfaf6; --surface-alt:#f6f4ee; --surface-invert:#141311;
-	--text:#1b1b17; --text-muted:#5f5a51; --text-faint:#635e55;
-	--primary:#007e37; --primary-contrast:#ffffff; --hero-eyebrow:#7fe0a3; --line:#e6e3da;
-	--radius-container:6px; --radius-card:4px; --btn-radius:3px; --chip-radius:3px;
-	--shadow-card:0 0 0 1px var(--line);
-	--shadow-overlay:0 0 0 1px var(--line);
-	--hero-size:100px; --hero-align:left; --h2-size:40px;
+	--page-bg: #f1efe8;
+	--surface: #fbfaf6;
+	--surface-alt: #f6f4ee;
+	--surface-invert: #141311;
+	--text: #1b1b17;
+	--text-muted: #5f5a51;
+	--text-faint: #635e55;
+	--primary: #007e37;
+	--primary-contrast: #fff;
+	--hero-eyebrow: #7fe0a3;
+	--line: #e6e3da;
+	--radius-container: 6px;
+	--radius-card: 4px;
+	--btn-radius: 3px;
+	--chip-radius: 3px;
+	--shadow-card: 0 0 0 1px var(--line);
+	--shadow-overlay: 0 0 0 1px var(--line);
+	--hero-size: 100px;
+	--hero-align: left;
+	--h2-size: 40px;
 }
 
 // ── Layout modifikátory: Časopisový ──
@@ -19,8 +32,15 @@
 	border-bottom: 2px solid var(--text);
 	padding-bottom: 16px;
 
-	&__eyebrow { display: none; }
-	&__num { display: inline-block; font-size: 20px; margin-right: 22px; }
+	&__eyebrow {
+		display: none;
+	}
+
+	&__num {
+		display: inline-block;
+		font-size: 20px;
+		margin-right: 22px;
+	}
 }
 
 // Události jako číslovaný editorial seznam (bez fotek)
@@ -36,7 +56,9 @@
 	}
 }
 
-.block-events .event__media { display: none; }
+.block-events .event__media {
+	display: none;
+}
 
 // Novinky: plochá karta s linkou (shadow už řeší --shadow-card = 1px linka).
 // Hover je jednotný v components/articles.scss (translateY(-3px)).

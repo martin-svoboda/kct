@@ -1,14 +1,14 @@
 .site-footer {
 	position: relative;
 	background: var(--surface-invert);
-	color: rgba(255, 255, 255, .7);
+	color: rgba(255, 255, 255, 0.7);
 	margin-top: 0;
 
 	// Barevný proužek nahoře: modrá full-width + trikolóra přes kontejner (jako rozcestník)
 	@include kct-strip;
 
 	a {
-		color: rgba(255, 255, 255, .82);
+		color: rgba(255, 255, 255, 0.82);
 		text-decoration: none;
 
 		&:hover {
@@ -16,7 +16,12 @@
 		}
 	}
 
-	h1, h2, h3, h4, h5, h6 {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
 		color: #fff;
 		font-family: var(--font-head);
 		text-transform: uppercase;
@@ -46,20 +51,20 @@
 		// zvětšení `gap` o stejný kus.
 		li a {
 			display: inline-block;
-			padding: .45rem 0;
+			padding: 0.45rem 0;
 		}
 	}
 
 	.site-info {
-		border-top: 1px solid rgba(255, 255, 255, .12);
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
 		padding-top: 18px;
 		width: 100%;
 		font-size: 12.5px;
-		color: rgba(255, 255, 255, .5);
+		color: rgba(255, 255, 255, 0.5);
 		text-align: center;
 
 		.sep {
-			opacity: .4;
+			opacity: 0.4;
 		}
 	}
 }

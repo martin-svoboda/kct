@@ -3,8 +3,8 @@
 	background-size: cover;
 	position: relative;
 
-	&:after {
-		content: '';
+	&::after {
+		content: "";
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -23,6 +23,7 @@
 	}
 
 	@media (min-width: $medium-screen) {
+
 		.container {
 			grid-template-columns: 2fr 1fr;
 		}
@@ -37,7 +38,8 @@
 		color: white;
 		z-index: 1;
 
-		.button, .wp-element-button {
+		.button,
+		.wp-element-button {
 			color: var(--primary);
 			background-color: white;
 		}
@@ -68,11 +70,13 @@
 		z-index: 1;
 	}
 
-	.right img, .left img {
+	.right img,
+	.left img {
 		height: fit-content;
 	}
 
-	.right-absolute img, .left-absolute img {
+	.right-absolute img,
+	.left-absolute img {
 		position: relative;
 		bottom: -40px;
 

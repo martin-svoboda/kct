@@ -1,26 +1,46 @@
 // SKIN: Kartový (1c)
-@import '../core/index';
+@import "../core/index";
 
 // Tokeny AŽ ZA core, aby přebily jeho fallbacky.
 :root {
-	--page-bg:#f1f4f7; --surface:#ffffff; --surface-alt:#f7f9fb; --surface-invert:#0d1926;
-	--text:#16202b; --text-muted:#5c6573; --text-faint:#667080;
-	--primary:#0178a3; --primary-contrast:#ffffff; --hero-eyebrow:#ffffff; --line:#e3e8ee;
-	--radius-container:var(--radius-lg); --radius-card:var(--radius-md); --btn-radius:var(--radius-md); --chip-radius:var(--radius-sm);
-	--shadow-card:0 20px 50px -34px rgba(11,22,34,.5);
-	--shadow-overlay:0 24px 52px -28px rgba(11,22,34,.55);
-	--hero-size:80px; --hero-align:center; --h2-size:42px;
+	--page-bg: #f1f4f7;
+	--surface: #fff;
+	--surface-alt: #f7f9fb;
+	--surface-invert: #0d1926;
+	--text: #16202b;
+	--text-muted: #5c6573;
+	--text-faint: #667080;
+	--primary: #0178a3;
+	--primary-contrast: #fff;
+	--hero-eyebrow: #fff;
+	--line: #e3e8ee;
+	--radius-container: var(--radius-lg);
+	--radius-card: var(--radius-md);
+	--btn-radius: var(--radius-md);
+	--chip-radius: var(--radius-sm);
+	--shadow-card: 0 20px 50px -34px rgba(11, 22, 34, 0.5);
+	--shadow-overlay: 0 24px 52px -28px rgba(11, 22, 34, 0.55);
+	--hero-size: 80px;
+	--hero-align: center;
+	--h2-size: 42px;
 }
 
 // ── Layout modifikátory: Kartový ──
 // Hero centrovaný
-.block-cover .container { justify-content: center; }
+.block-cover .container {
+	justify-content: center;
+}
+
 .block-cover__content {
 	text-align: center;
 	margin-left: auto;
 	margin-right: auto;
 }
-.block-cover__eyebrow { justify-content: center; }
+
+.block-cover__eyebrow {
+	justify-content: center;
+}
+
 .block-cover__lead {
 	margin-left: auto;
 	margin-right: auto;
@@ -33,10 +53,16 @@
 	box-shadow: var(--shadow-card);
 	overflow: hidden;
 }
+
 .block-events .event {
 	padding: 22px 26px;
-	transition: background .15s ease;
+	transition: background 0.15s ease;
 
-	&:hover { background: var(--surface-alt); }
+	&:hover {
+		background: var(--surface-alt);
+	}
 }
-.block-events .event__media { display: none; }
+
+.block-events .event__media {
+	display: none;
+}

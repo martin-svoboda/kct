@@ -35,12 +35,14 @@
 		}
 
 		.entry-content {
+
 			@media (min-width: $medium-screen) {
 				flex: 1;
 			}
 		}
 
 		.event-sidebar {
+
 			@media (min-width: $medium-screen) {
 				width: 32%;
 				flex: 0 0 auto;
@@ -153,7 +155,7 @@
 
 	&__name {
 		font-weight: 700;
-		margin-bottom: .6rem;
+		margin-bottom: 0.6rem;
 		color: var(--text);
 	}
 
@@ -168,6 +170,7 @@
 		}
 
 		@media (max-width: $medium-screen) {
+
 			&-toggle {
 				display: block;
 				min-height: 44px;
@@ -219,7 +222,7 @@
 		text-decoration: none;
 
 		&:hover {
-			filter: brightness(.92);
+			filter: brightness(0.92);
 			text-decoration: none;
 		}
 	}
@@ -234,7 +237,7 @@
 .event-past-notice {
 	width: 100%;
 	margin: 1.25rem 0 0;
-	padding: .75rem 1rem;
+	padding: 0.75rem 1rem;
 	border-left: 4px solid var(--primary);
 	background: var(--surface-alt);
 	font-weight: 600;
@@ -267,6 +270,7 @@
 // 250 px. Sdílet je přes jeden mixin by svázalo dvě věci, které se mají
 // vyvíjet zvlášť.
 .event-series {
+
 	&__title {
 		margin: 0 0 0.75rem;
 	}
@@ -323,7 +327,7 @@
 		font-family: var(--font-head);
 		font-weight: 700;
 		font-size: 11px;
-		letter-spacing: .03em;
+		letter-spacing: 0.03em;
 		line-height: 1.25;
 		text-transform: uppercase;
 		white-space: nowrap;
@@ -373,7 +377,7 @@
 		font-size: 11px;
 		font-weight: 700;
 		line-height: 1.45;
-		letter-spacing: .02em;
+		letter-spacing: 0.02em;
 		text-transform: uppercase;
 		white-space: nowrap;
 

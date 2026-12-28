@@ -3,7 +3,7 @@
 	top: 0;
 	z-index: 1100; // nad Leaflet mapou (její ovládání má z-index až 1000)
 	background: var(--surface);
-	box-shadow: 0 1px 0 var(--line), 0 6px 20px -18px rgba(11, 22, 34, .5);
+	box-shadow: 0 1px 0 var(--line), 0 6px 20px -18px rgba(11, 22, 34, 0.5);
 
 	// Barevný proužek nahoře: modrá full-width + trikolóra přes kontejner (jako rozcestník)
 	@include kct-strip;
@@ -14,7 +14,7 @@
 		gap: 24px;
 		padding: 14px 20px;
 		flex-wrap: nowrap;
-    	justify-content: space-between;
+		justify-content: space-between;
 
 		@media (max-width: $small-screen) {
 			padding: 12px 16px;
@@ -36,7 +36,7 @@
 		height: auto;
 		width: auto;
 		display: block;
-		transition: max-width .25s ease, max-height .25s ease;
+		transition: max-width 0.25s ease, max-height 0.25s ease;
 
 		@media (max-width: $small-screen) {
 			max-width: 60px;
@@ -60,13 +60,14 @@
 		font-weight: 600;
 		font-size: 22px;
 		line-height: 1.1;
-		letter-spacing: .03em;
+		letter-spacing: 0.03em;
 		text-transform: uppercase;
 		margin: 0;
 
 		@media (max-width: $large-screen) {
 			font-size: 18px;
 		}
+
 		@media (max-width: $small-screen) {
 			font-size: 15px;
 		}
@@ -79,20 +80,24 @@
 
 	.site-description {
 		font-size: 11px;
-		letter-spacing: .14em;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
 		font-weight: 700;
 		color: var(--text-muted);
 		margin: 2px 0 0;
 
-		@media (max-width: $large-screen) { display: none; }
+		@media (max-width: $large-screen) {
+			display: none;
+		}
 	}
 
 	.secondary-logo {
 		max-height: 46px;
 		width: auto;
 
-		@media (max-width: $large-screen) { display: none; }
+		@media (max-width: $large-screen) {
+			display: none;
+		}
 	}
 
 	// ── Navigace + CTA (desktop inline, mobil drawer) ──
@@ -155,7 +160,7 @@
 		cursor: pointer;
 
 		&:hover {
-			background: rgba(0, 0, 0, .06);
+			background: rgba(0, 0, 0, 0.06);
 		}
 	}
 
@@ -200,7 +205,10 @@
 		flex: 0 0 auto;
 		z-index: 1210;
 
-		&:hover { transform: none; filter: none; }
+		&:hover {
+			transform: none;
+			filter: none;
+		}
 
 		&__box {
 			position: relative;
@@ -212,31 +220,50 @@
 			top: 50%;
 			margin-top: -1px;
 
-			&, &::before, &::after {
+			&,
+			&::before,
+			&::after {
 				position: absolute;
 				left: 0;
 				width: 26px;
 				height: 2px;
-				background: currentColor;
+				background: currentcolor;
 				border-radius: 2px;
-				transition: transform .22s ease, opacity .15s ease;
+				transition: transform 0.22s ease, opacity 0.15s ease;
 			}
 
-			&::before { content: ''; top: -8px; }
-			&::after { content: ''; top: 8px; }
+			&::before {
+				content: "";
+				top: -8px;
+			}
+
+			&::after {
+				content: "";
+				top: 8px;
+			}
 		}
 	}
 
-	.menu-backdrop { display: none; }
+	.menu-backdrop {
+		display: none;
+	}
 }
+
 @media (min-width: $large-screen) {
-	.site-header .site-nav .site-header__cta { display: none; }
+
+	.site-header .site-nav .site-header__cta {
+		display: none;
+	}
 }
 
 // ── Mobilní režim: hamburger + off-canvas drawer ──
 @media (max-width: $large-screen) {
+
 	.site-header {
-		.menu-toggle { display: flex; }
+
+		.menu-toggle {
+			display: flex;
+		}
 
 		.site-nav {
 			position: fixed;
@@ -250,7 +277,7 @@
 			gap: 0;
 			padding: 84px 24px 28px;
 			background: var(--surface);
-			box-shadow: -20px 0 60px -30px rgba(11, 22, 34, .6);
+			box-shadow: -20px 0 60px -30px rgba(11, 22, 34, 0.6);
 			transform: translateX(100%);
 			// `visibility` zavřený panel vyřadí z pořadí tabulátoru i z
 			// přístupnostního stromu. Bez ní je odsunutý jen posunem, takže
@@ -258,7 +285,7 @@
 			// předčítal zavřené menu jako obsah stránky. Je v přechodu, aby
 			// panel nezmizel v polovině zasouvání (stejně jako u podmenu).
 			visibility: hidden;
-			transition: transform .3s ease, visibility .3s ease;
+			transition: transform 0.3s ease, visibility 0.3s ease;
 			overflow-y: auto;
 			z-index: 1200;
 		}
@@ -329,10 +356,10 @@
 			display: block;
 			position: fixed;
 			inset: 0;
-			background: rgba(9, 16, 26, .5);
+			background: rgba(9, 16, 26, 0.5);
 			opacity: 0;
 			visibility: hidden;
-			transition: opacity .3s ease, visibility .3s ease;
+			transition: opacity 0.3s ease, visibility 0.3s ease;
 			z-index: 1150;
 		}
 
@@ -362,8 +389,13 @@
 			&__inner {
 				background: transparent;
 
-				&::before { transform: translateY(8px) rotate(45deg); }
-				&::after { transform: translateY(-8px) rotate(-45deg); }
+				&::before {
+					transform: translateY(8px) rotate(45deg);
+				}
+
+				&::after {
+					transform: translateY(-8px) rotate(-45deg);
+				}
 			}
 		}
 	}

@@ -16,7 +16,7 @@
 	}
 
 	&::after {
-		content: '';
+		content: "";
 		position: absolute;
 		inset: 0;
 		// spodní ztmavení + diagonální (obojí kvůli kontrastu textu).
@@ -24,8 +24,8 @@
 		// níž, který se váže na průhlednou hlavičku. Bez ní menu přes hero
 		// neleží a horní hrana ztmavovat nemá co.
 		background:
-			linear-gradient(180deg, rgba(9, 18, 30, 0) 66%, rgba(9, 18, 30, .45) 100%),
-			linear-gradient(90deg, rgba(9, 18, 30, .86) 0%, rgba(9, 18, 30, .5) 46%, rgba(9, 18, 30, .12) 100%);
+			linear-gradient(180deg, rgba(9, 18, 30, 0) 66%, rgba(9, 18, 30, 0.45) 100%),
+			linear-gradient(90deg, rgba(9, 18, 30, 0.86) 0%, rgba(9, 18, 30, 0.5) 46%, rgba(9, 18, 30, 0.12) 100%);
 	}
 
 	// Pruh pod menu navíc, jen u průhledné hlavičky. Bez z-indexu: v pořadí
@@ -54,17 +54,17 @@
 	font-size: clamp(2.25rem, 8vw, var(--hero-size));
 	line-height: 1.1;
 	text-transform: uppercase;
-	letter-spacing: .005em;
+	letter-spacing: 0.005em;
 	color: #fff;
 	margin: 0;
-	text-shadow: 0 4px 40px rgba(0, 0, 0, .5);
+	text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
 	overflow-wrap: break-word;
 }
 
 .block-cover__lead {
 	font-size: 18px;
 	line-height: 1.55;
-	color: rgba(255, 255, 255, .9);
+	color: rgba(255, 255, 255, 0.9);
 	max-width: 470px;
 	margin: 24px 0 32px;
 }

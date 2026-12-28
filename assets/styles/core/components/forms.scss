@@ -23,7 +23,7 @@ select {
 	font-family: var(--font-body);
 	font-size: 15px;
 	line-height: 1.4;
-	transition: border-color .16s ease, box-shadow .16s ease;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease;
 
 	&:focus {
 		outline: none;
@@ -46,6 +46,7 @@ textarea {
 // Vyhledávací widget: pole + tlačítko vedle sebe
 .widget_search,
 .wp-block-search {
+
 	.search-form,
 	.wp-block-search__inside-wrapper {
 		display: flex;

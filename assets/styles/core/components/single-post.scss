@@ -32,6 +32,7 @@
 // Platí jen pro text, ne pro obrázky, tabulky, galerie ani bloky šablony —
 // ty mají být tak široké, jak je kontejner pustí.
 .page .container > .site-main:only-child .entry-content {
+
 	> p,
 	> ul,
 	> ol,
@@ -85,6 +86,7 @@
 	margin-left: -50vw;
 	margin-top: 48px;
 	background: var(--surface);
+
 	@include kct-strip; // modrá full-width + trikolóra přes kontejner
 
 	&__inner {
@@ -93,7 +95,9 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 
-		@media (max-width: $medium-screen) { grid-template-columns: 1fr; }
+		@media (max-width: $medium-screen) {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	&__item {
@@ -102,9 +106,11 @@
 		gap: 6px;
 		padding: 28px 34px;
 		text-decoration: none;
-		transition: background .15s ease;
+		transition: background 0.15s ease;
 
-		&:hover { background: var(--surface-alt); }
+		&:hover {
+			background: var(--surface-alt);
+		}
 	}
 
 	&__item--next {
@@ -120,12 +126,14 @@
 		}
 	}
 
-	&__item--empty { pointer-events: none; }
+	&__item--empty {
+		pointer-events: none;
+	}
 
 	&__dir {
 		font-size: 11.5px;
 		font-weight: 800;
-		letter-spacing: .1em;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--text-faint);
 	}
@@ -139,9 +147,18 @@
 		color: var(--text);
 	}
 
-	&__arw { display: inline-block; transition: transform .2s ease; }
-	&__item--prev:hover .post-nav__arw { transform: translateX(-4px); }
-	&__item--next:hover .post-nav__arw { transform: translateX(4px); }
+	&__arw {
+		display: inline-block;
+		transition: transform 0.2s ease;
+	}
+
+	&__item--prev:hover .post-nav__arw {
+		transform: translateX(-4px);
+	}
+
+	&__item--next:hover .post-nav__arw {
+		transform: translateX(4px);
+	}
 }
 
 // ── Sdílení + tagy (patička článku, bez autora) ──────────────────────────
@@ -176,7 +193,7 @@
 		padding: 7px 14px;
 		border-radius: var(--chip-radius);
 		text-decoration: none;
-		transition: background .15s ease, color .15s ease, border-color .15s ease;
+		transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
 		&:hover {
 			background: var(--primary);
@@ -194,7 +211,7 @@
 	&__label {
 		font-size: 11.5px;
 		font-weight: 800;
-		letter-spacing: .1em;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--text-faint);
 	}
@@ -212,7 +229,7 @@
 		background: var(--surface);
 		cursor: pointer;
 		text-decoration: none;
-		transition: transform .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
+		transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 
 		&:hover {
 			transform: translateY(-2px);
@@ -222,15 +239,22 @@
 		}
 	}
 
-	&__ico-check { display: none; }
+	&__ico-check {
+		display: none;
+	}
 
 	.js-copy-link.is-copied {
 		background: var(--kct-green);
 		border-color: var(--kct-green);
 		color: #fff;
 
-		.post-share__ico-link { display: none; }
-		.post-share__ico-check { display: block; }
+		.post-share__ico-link {
+			display: none;
+		}
+
+		.post-share__ico-check {
+			display: block;
+		}
 	}
 }
 
@@ -249,5 +273,7 @@
 .post-related {
 	padding: 56px 0;
 
-	.wp-block-heading { margin: 0 0 24px; }
+	.wp-block-heading {
+		margin: 0 0 24px;
+	}
 }

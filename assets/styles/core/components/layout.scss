@@ -1,12 +1,13 @@
 // Function to calculate column width
-@function calcColumnWidth($span) {
+@function calc-column-width($span) {
+
 	@return percentage($span / $columns);
 }
 
 // Mixin to create grid columns
 @mixin make-column($span: 1) {
-	flex: calcColumnWidth($span);
-	max-width: calcColumnWidth($span);
+	flex: calc-column-width($span);
+	max-width: calc-column-width($span);
 	margin-right: $gutter;
 
 	&:last-child {
@@ -23,11 +24,12 @@
 	flex-wrap: wrap;
 	gap: 2rem;
 
-	&:has(header.full-width ) {
+	&:has(header.full-width) {
 		padding-top: 0;
 	}
 
 	#secondary {
+
 		@media (min-width: $medium-screen) {
 			max-width: 33%;
 			flex: 0 0 auto;
@@ -37,6 +39,7 @@
 }
 
 .site > .container {
+
 	@media (min-width: $medium-screen) {
 		gap: 4rem;
 	}
@@ -52,6 +55,7 @@
 
 // Mobil: hlavní obsah + sidebar pod sebe, menší okraje
 @media (max-width: $medium-screen) {
+
 	#page > .container {
 		flex-direction: column;
 		padding: 24px 16px;
@@ -69,6 +73,7 @@
 // Define classes for grid columns
 @for $i from 1 through $columns {
 	.col-#{$i} {
+
 		@include make-column($i);
 	}
 }
@@ -93,13 +98,13 @@
 		// kterou velký text potřebuje. Stín ho drží čitelný bez ohledu na to,
 		// co je na fotce pod ním; hero článku ho má z téhož důvodu.
 		.entry-title {
-			text-shadow: 0 4px 40px rgba(0, 0, 0, .5);
+			text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
 		}
 
 		// Ztmavení odspodu kvůli čitelnosti bílého titulku přes fotku.
 		// Platí vždy, když má hero fotku — na průhledné hlavičce nezávisí.
-		&:after {
-			content: '';
+		&::after {
+			content: "";
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -116,7 +121,9 @@
 	}
 }
 
-.blog, .archive {
+.blog,
+.archive {
+
 	#primary > header {
 		padding-top: 2rem;
 	}
@@ -145,6 +152,7 @@
 // nadpisy, takže „Kontakt“ dýchal a nic jiného ne.
 .event-sidebar,
 .department-sidebar {
+
 	> h2,
 	> h3,
 	> section {

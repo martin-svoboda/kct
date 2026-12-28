@@ -1,96 +1,138 @@
 // Reset or Normalize
-@import 'normalize'; // Or include a reset CSS if desired
+@import "normalize"; // Or include a reset CSS if desired
 
 // Box model and general styles
 html {
-  box-sizing: border-box;
-  overflow-x: clip; // klipne horizontální přetečení (off-canvas menu), nerozbije sticky
+	box-sizing: border-box;
+	overflow-x: clip; // klipne horizontální přetečení (off-canvas menu), nerozbije sticky
 }
 
 *,
 *::before,
 *::after {
-  box-sizing: inherit;
-  margin: 0;
-  padding: 0;
+	box-sizing: inherit;
+	margin: 0;
+	padding: 0;
 }
 
 body {
-  font-family: $primary-font;
-  font-size: $base-font-size;
-  line-height: 1.7;
-  background: var(--page-bg);
-  color: var(--text);
-  overflow-x: clip; // pojistka proti horizontálnímu přetečení (100vw full-width bloky)
+	font-family: $primary-font;
+	font-size: $base-font-size;
+	line-height: 1.7;
+	background: var(--page-bg);
+	color: var(--text);
+	overflow-x: clip; // pojistka proti horizontálnímu přetečení (100vw full-width bloky)
 }
 
 // Typography
-h1, h2, h3, h4, h5, h6 {
-  font-weight: bold;
-  margin-top: 0;
-  margin-bottom: 0.5em;
-  clear: both;
-  line-height: normal;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.5em;
+	clear: both;
+	line-height: normal;
 }
 
 // Velikosti čtou z jednotné škály $fs-* (_variables.scss) — stejná škála jako
 // .wp-block-heading v _section-head.scss, takže syrové i blokové nadpisy sedí.
-h1 { font-size: $fs-h1; font-family: $roboto-condensed; }
-h2 { font-size: $fs-h2; font-family: $roboto-condensed; }
-h3 { font-size: $fs-h3; font-family: $roboto-condensed; }
-h4 { font-size: $fs-h4; font-family: $roboto-condensed; }
-h5 { font-size: $fs-h5; font-family: $roboto-condensed; }
-h6 { font-size: $fs-h5; font-family: $roboto-condensed; }
+h1 {
+	font-size: $fs-h1;
+	font-family: $roboto-condensed;
+}
+
+h2 {
+	font-size: $fs-h2;
+	font-family: $roboto-condensed;
+}
+
+h3 {
+	font-size: $fs-h3;
+	font-family: $roboto-condensed;
+}
+
+h4 {
+	font-size: $fs-h4;
+	font-family: $roboto-condensed;
+}
+
+h5 {
+	font-size: $fs-h5;
+	font-family: $roboto-condensed;
+}
+
+h6 {
+	font-size: $fs-h5;
+	font-family: $roboto-condensed;
+}
 
 .font-primary {
-  font-family: $primary-font;
+	font-family: $primary-font;
 }
 
 .font-secondary {
-  font-family: $secondary-font;
+	font-family: $secondary-font;
 }
 
 p {
-  margin-top: 0;
-  margin-bottom: 1rem;
+	margin-top: 0;
+	margin-bottom: 1rem;
 }
 
-p, ul, ol, dl, blockquote, pre, table, address {
-  & + h1, & + h2, & + h3, & + h4, & + h5, & + h6, & + .wp-block-heading {
-    margin-top: 2rem;
-  }
+p,
+ul,
+ol,
+dl,
+blockquote,
+pre,
+table,
+address {
+
+	& + h1,
+	& + h2,
+	& + h3,
+	& + h4,
+	& + h5,
+	& + h6,
+	& + .wp-block-heading {
+		margin-top: 2rem;
+	}
 }
 
 dfn,
 cite,
 em,
 i {
-  font-style: italic;
+	font-style: italic;
 }
 
 blockquote {
-  margin: 0 1.5em;
+	margin: 0 1.5em;
 }
 
 address {
-  margin: 0 0 1.5em;
+	margin: 0 0 1.5em;
 }
 
 /* Links */
 a {
-  text-decoration: none;
-  color: var(--primary);
-  transition: color 0.2s, opacity 0.2s;
+	text-decoration: none;
+	color: var(--primary);
+	transition: color 0.2s, opacity 0.2s;
 
-  // Tečkovaná linka o jednom pixelu v barvě textu (dědictví _s) nesplňuje
-  // WCAG 2.2 Focus Appearance — ten chce obrys aspoň dva pixely silný.
-  // `currentColor` drží kontrast v kontextu: na světlém pozadí je obrys modrý,
-  // na fotce a v tmavé patičce bílý. `:focus-visible` navíc obrys nevykreslí
-  // po kliknutí myší, jen při ovládání klávesnicí.
-  &:focus-visible {
-	outline: 2px solid currentColor;
-	outline-offset: 2px;
-  }
+	// Tečkovaná linka o jednom pixelu v barvě textu (dědictví _s) nesplňuje
+	// WCAG 2.2 Focus Appearance — ten chce obrys aspoň dva pixely silný.
+	// `currentColor` drží kontrast v kontextu: na světlém pozadí je obrys modrý,
+	// na fotce a v tmavé patičce bílý. `:focus-visible` navíc obrys nevykreslí
+	// po kliknutí myší, jen při ovládání klávesnicí.
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
 }
 
 // Hover jen pro TEXTOVÉ odkazy (prosa/widgety), NE pro odkazy obalující kartu/blok
@@ -99,7 +141,7 @@ a {
 .entry-content li a:not(.event):hover,
 .comment-content p a:hover,
 .widget a:hover {
-  opacity: .75;
+	opacity: 0.75;
 }
 
 // Podtržení jen u odkazů uvnitř odstavců/seznamů (skutečná prosa),
@@ -108,20 +150,21 @@ a {
 .entry-content li a,
 .comment-content p a,
 .comment-content li a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+	text-decoration: underline;
+	text-underline-offset: 2px;
 
-  &.btn,
-  &.button {
-    text-decoration: none;
-  }
+	&.btn,
+	&.button {
+		text-decoration: none;
+	}
 }
 
 /* Lists */
-ul, ol {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  padding-left: 20px;
+ul,
+ol {
+	margin-top: 0;
+	margin-bottom: 1rem;
+	padding-left: 20px;
 }
 
 /* Elements */
@@ -130,33 +173,34 @@ ul, ol {
 embed,
 iframe,
 object {
-  max-width: 100%;
+	max-width: 100%;
 }
 
 img {
-  height: auto;
-  max-width: 100%;
+	height: auto;
+	max-width: 100%;
 }
 
 figure {
-  margin: 1em 0;
+	margin: 1em 0;
 }
 
 /* TABLE */
 table {
-  margin: 0 0 1.5em;
-  width: 100%;
-  border-collapse: collapse;
-  border-spacing: 0;
-  border-top: 1px solid $line-color;
+	margin: 0 0 1.5em;
+	width: 100%;
+	border-collapse: collapse;
+	border-spacing: 0;
+	border-top: 1px solid $line-color;
 
-  th, td {
-	text-align: left;
-	padding: 0.5rem 1rem;
-	border-bottom: 1px solid $line-color;
-  }
+	th,
+	td {
+		text-align: left;
+		padding: 0.5rem 1rem;
+		border-bottom: 1px solid $line-color;
+	}
 
-  //tr:nth-child(odd) {
+	//tr:nth-child(odd) {
 	//background-color: $light-gray-color;
-  //}
+	//}
 }

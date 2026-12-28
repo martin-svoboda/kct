@@ -3,7 +3,10 @@
 // ── Mezery mezi widgety ──────────────────────────────────────────────────
 #secondary,
 .widget-area {
-	.widget + .widget { margin-top: 36px; }
+
+	.widget + .widget {
+		margin-top: 36px;
+	}
 }
 
 // ── Mezery mezi bloky UVNITŘ jednoho widgetu ─────────────────────────────
@@ -23,6 +26,7 @@
 // Jen `#secondary`, tedy sidebar ze sidebar.php. Třída `.widget-area` sedí
 // i na patičce a tam tenhle rytmus nepatří.
 #secondary .widget {
+
 	:is(.wp-block-group, .wp-block-group__inner-container) > :is(h2, h3, h4) {
 		margin-top: 2rem;
 
@@ -60,8 +64,13 @@
 		padding-right: 16px;
 	}
 
-	.entry-header { padding-top: 12px; }
-	.entry-content { display: none; } // bez excerptu (kompaktní)
+	.entry-header {
+		padding-top: 12px;
+	}
+
+	.entry-content {
+		display: none;
+	} // bez excerptu (kompaktní)
 
 	.entry-meta {
 		font-size: 11px;
@@ -77,6 +86,7 @@
 // ── Rubriky + Archivy — chipy jako v archivu blogu (.category-menu) ────────
 #secondary,
 .widget-area {
+
 	.wp-block-categories,
 	.wp-block-archives {
 		list-style: none;
@@ -86,11 +96,13 @@
 		flex-wrap: wrap;
 		gap: 7px;
 
-		li { margin: 0; }
+		li {
+			margin: 0;
+		}
 
 		a {
 			display: inline-block;
-			padding: .5rem 1rem;
+			padding: 0.5rem 1rem;
 			border-radius: var(--chip-radius);
 			background: var(--surface);
 			box-shadow: var(--shadow-card);
@@ -98,7 +110,7 @@
 			font-size: 13px;
 			font-weight: 600;
 			text-decoration: none;
-			transition: background .15s ease, color .15s ease;
+			transition: background 0.15s ease, color 0.15s ease;
 
 			&:hover {
 				background: var(--primary);

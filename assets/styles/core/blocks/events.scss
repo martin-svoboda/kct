@@ -53,7 +53,7 @@
 			font-family: var(--font-head);
 			font-weight: 700;
 			font-size: 13px;
-			letter-spacing: .03em;
+			letter-spacing: 0.03em;
 			line-height: 1.25;
 			text-transform: uppercase;
 			white-space: nowrap;
@@ -99,7 +99,9 @@
 	}
 
 	// V seznamu žádná fotka
-	.event__media { display: none; }
+	.event__media {
+		display: none;
+	}
 
 	.content-box {
 		flex: 1;
@@ -195,9 +197,17 @@
 // ikony na plnou šířku (přebíjí desktopový řádkový režim).
 #secondary,
 .widget-area {
+
 	.block-events,
 	.events {
-		.content-box { flex-direction: column; }
-		.icons { max-width: none; width: 100%; }
+
+		.content-box {
+			flex-direction: column;
+		}
+
+		.icons {
+			max-width: none;
+			width: 100%;
+		}
 	}
 }

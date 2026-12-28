@@ -27,7 +27,7 @@
 		font-size: 15px;
 		line-height: 1;
 		text-decoration: none;
-		transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+		transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 
 		&:hover {
 			border-color: var(--primary);
@@ -49,12 +49,15 @@
 			padding: 0 4px;
 			color: var(--text-muted);
 
-			&:hover { color: var(--text-muted); }
+			&:hover {
+				color: var(--text-muted);
+			}
 		}
 
 		// Šipky prev/next
 		&.prev,
 		&.next {
+
 			.nav-arrow {
 				font-size: 22px;
 				line-height: 1;
