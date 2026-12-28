@@ -16,6 +16,16 @@ Historie začíná u verze 2.0.0, kterou se šablona začala vydávat veřejně.
 Předchozí vydání vznikala jen pro weby provozované přímo autorem šablony a
 zpětně se nedoplňují — všechno, co uměla, je součástí verze 2.0.0.
 
+## 2.4.4 — 28. 12. 2026
+
+- **E-mail s bankovním spojením obsahuje i variabilní symbol**, u členských
+  přihlášek i v obchodě. Dosud byl jen v QR kódu a jako číslo objednávky.
+
+- **Přihláška a její objednávka na sebe v administraci odkazují.**
+
+- **Stav objednávky odpovídá stavu přihlášky.** Zaplacená se *zpracovává*,
+  *dokončená* je až po zápisu do evidence. Viz [Členství](/funkce/clenstvi/).
+
 ## 2.4.3 — 28. 12. 2026
 
 - **Lupa a košík jsou v průhledné hlavičce bílé.** Dosud na fotce zanikaly.

@@ -29,6 +29,12 @@ Nápověda pro správce webu je na https://napoveda.sokct.cz.
 Podrobněji, s obrázky a odkazy, totéž popisuje
 https://napoveda.sokct.cz/spravce/zmeny-v-sablone/.
 
+= 2.4.4 =
+
+* E-mail s bankovním spojením obsahuje i variabilní symbol, u přihlášek i v obchodě.
+* Přihláška a její objednávka na sebe v administraci odkazují.
+* Objednávka členství je po zaplacení ve stavu „Zpracovává se“ a dokončí se až zápisem do evidence.
+
 = 2.4.3 =
 
 * Lupa a košík jsou v průhledné hlavičce bílé, dosud na fotce zanikaly.
