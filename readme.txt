@@ -29,6 +29,10 @@ Nápověda pro správce webu je na https://napoveda.sokct.cz.
 Podrobněji, s obrázky a odkazy, totéž popisuje
 https://napoveda.sokct.cz/spravce/zmeny-v-sablone/.
 
+= 2.4.3 =
+
+* Lupa a košík jsou v průhledné hlavičce bílé, dosud na fotce zanikaly.
+
 = 2.4.2 =
 
 * Písma se načítají přímo z webu, ne z Googlu.

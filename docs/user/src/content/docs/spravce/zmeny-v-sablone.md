@@ -16,6 +16,10 @@ Historie začíná u verze 2.0.0, kterou se šablona začala vydávat veřejně.
 Předchozí vydání vznikala jen pro weby provozované přímo autorem šablony a
 zpětně se nedoplňují — všechno, co uměla, je součástí verze 2.0.0.
 
+## 2.4.3 — 28. 12. 2026
+
+- **Lupa a košík jsou v průhledné hlavičce bílé.** Dosud na fotce zanikaly.
+
 ## 2.4.2 — 28. 12. 2026
 
 - **Písma se načítají přímo z webu**, ne z Googlu. Vzhled se nemění. Pokud
