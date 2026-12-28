@@ -6,8 +6,8 @@ namespace Kct\Membership;
  * Kontrola odeslané přihlášky.
  *
  * Chyby se vracejí pod cestou k poli (`persons.0.birth_number`), aby je skript
- * formuláře uměl ukázat přímo u něj. Souhlasy se stanovami a s rodným číslem se
- * dávají až na platební stránce, viz Features\Membership::check_consent().
+ * formuláře uměl ukázat přímo u něj. Souhlas se stanovami se dává až na
+ * platební stránce, viz Features\Membership::check_consent().
  */
 class ApplicationForm {
 	const MAX_PERSONS  = 10;

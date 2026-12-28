@@ -105,6 +105,11 @@ class Config {
 		);
 	}
 
+	/** Proč web chce rodné číslo; stejně to čte zájemce ve formuláři i další osoby v e-mailu. */
+	public static function birth_number_notice(): string {
+		return __( 'Rodné číslo potřebujeme pro evidenci členů KČT a registr sportu podle zákona o podpoře sportu. Po zápisu do evidence ho z webu smažeme.', 'kct' );
+	}
+
 	/** Rok, na který se teď přijímají přihlášky. */
 	public function year(): int {
 		return Pricing::year_for( wp_date( 'Y-m-d' ) );

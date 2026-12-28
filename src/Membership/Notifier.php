@@ -6,9 +6,9 @@ use Kct\Models\MembershipModel;
 use WC_Order;
 
 /**
- * Přístup k e-mailu zpracovatelů přes poštu WooCommerce.
+ * Přístup k e-mailům přihlášek přes poštu WooCommerce.
  *
- * Samostatně proto, že ProcessorEmail existuje, až když si WooCommerce poštu
+ * Samostatně proto, že ProcessorEmail a MemberEmail existují, až když si WooCommerce poštu
  * sestaví — vstříknout ho do služeb jako závislost nejde.
  */
 class Notifier {
@@ -27,6 +27,11 @@ class Notifier {
 
 	public function notify( string $event, MembershipModel $application, WC_Order $order, string $except = '' ): void {
 		$this->email()?->notify( $event, $application, $order, $except );
+	}
+
+	/** @param array $persons Osoby z přihlášky, první je plátce. */
+	public function inform_members( array $persons, WC_Order $order ): void {
+		( WC()->mailer()->get_emails()[ MemberEmail::KEY ] ?? null )?->notify( $persons, $order );
 	}
 
 	private function email(): ?ProcessorEmail {

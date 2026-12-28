@@ -4,12 +4,14 @@
  * příspěvek v liště dole.
  *
  * @var array $args {
- *     @type callable $field       Vykreslí pole, viz membership/field.
- *     @type callable $person      Vykreslí osobu s daným pořadím.
- *     @type string   $steps       Hotové HTML kroků přihlášky.
- *     @type int      $year        Rok členství.
- *     @type array    $price_list  Řádky ceníku: popisek => cena s měnou.
- *     @type array    $script_data Údaje pro skript formuláře.
+ *     @type callable $field        Vykreslí pole, viz membership/field.
+ *     @type callable $person       Vykreslí osobu s daným pořadím.
+ *     @type string   $steps        Hotové HTML kroků přihlášky.
+ *     @type int      $year         Rok členství.
+ *     @type array    $price_list   Řádky ceníku: popisek => cena s měnou.
+ *     @type string   $privacy_text Proč web chce rodné číslo.
+ *     @type string   $privacy_url  Odkaz na zásady ochrany osobních údajů.
+ *     @type array    $script_data  Údaje pro skript formuláře.
  * }
  */
 
@@ -53,6 +55,11 @@ $submit_label = __( 'Pokračovat k platbě', 'kct' );
 					<input type="text" id="kct-root-website" data-field="website" tabindex="-1" autocomplete="off">
 				</div>
 			</div>
+
+			<p class="kct-membership__privacy">
+				<?php echo esc_html( $args['privacy_text'] ); ?>
+				<a href="<?php echo esc_url( $args['privacy_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Zásady ochrany osobních údajů', 'kct' ); ?></a>
+			</p>
 
 			<div class="kct-membership__actions">
 				<button type="button" class="button btn--ghost" data-add-person><?php esc_html_e( '+ Přidat další osobu', 'kct' ); ?></button>

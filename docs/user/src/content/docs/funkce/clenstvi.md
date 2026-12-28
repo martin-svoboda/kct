@@ -12,10 +12,11 @@ a lidé, kteří členy zapisují, budou vědět, co s ní dál.
 
 1. Zájemce vyplní na webu přihlášku za všechny, které přihlašuje. Příspěvek se
    spočítá sám podle věku nebo podle rodiny.
-2. Na platební stránce souhlasí se stanovami a se zpracováním osobních údajů.
-   Bez souhlasu se zaplatit nedá. Hned potom uvidí číslo účtu, variabilní
+2. Na platební stránce souhlasí se stanovami. Když přihlašuje víc lidí, potvrdí
+   i to, že o přihlášce vědí. Bez toho se zaplatit nedá. Hned potom uvidí číslo účtu, variabilní
    symbol a QR kód a stejné údaje dostane e-mailem.
-3. Zpracovatelé dostanou e-mail s odkazem na přihlášku.
+3. Zpracovatelé dostanou e-mail s odkazem na přihlášku. Lidé, které plátce
+   přihlásil a mají vlastní e-mail, dostanou zprávu, že v přihlášce jsou.
 4. Až dorazí platba, zpracovatel ji na stránce přihlášky potvrdí. Zájemci odejde
    e-mail, že je zaplaceno a že ho zapíšete.
 5. Zpracovatel opíše údaje do evidence KČT a přihlášku uzavře. Údaje se z webu
@@ -63,8 +64,13 @@ Všechno ostatní je v **KČT → Nastavení** na záložce *Členství*:
 | **Heslo zpracovatelů** | Společné heslo k odkazům z e-mailu, aspoň 10 znaků. Změna všechny odhlásí. |
 
 V **Nastavení → Soukromí** vyberte stránku se zásadami ochrany osobních údajů.
-Patří do ní, že web přijímá přihlášky, že potřebuje rodné číslo kvůli evidenci
-KČT a že ho po zapsání maže. Pokladna WooCommerce navíc používá vlastní cookies.
+Formulář na ni odkazuje. Patří do ní, že web přijímá přihlášky, že potřebuje
+rodné číslo kvůli evidenci KČT a registru sportu a že ho po zapsání maže.
+Pokladna WooCommerce navíc používá vlastní cookies.
+
+Ve **WooCommerce → Nastavení → Pokročilý → Vlastnosti** vypněte **Původ
+objednávky**. Jinak obchod každému návštěvníkovi ukládá cookies o tom, odkud
+přišel, a na ty je potřeba souhlas.
 
 E-maily zpracovatelů se vyplňují ve **WooCommerce → Nastavení → E-maily**
 u e-mailu *Členská přihláška*, oddělené čárkou.
@@ -143,8 +149,9 @@ administrátor a role *Evidence členů*, která nesmí na webu nic jiného.
   k platbě.
 - Když nepřijde slíbený převod, dostanou zpracovatelé po **30 dnech** připomínku.
 - Po **60 dnech** bez platby se přihláška zruší a údaje se smažou.
-- Zaplacená a nezapsaná přihláška se připomíná **každý týden**. Sama se nezruší,
-  ani když objednávku v obchodě vrátíte. Trvalým smazáním objednávky se zruší.
+- Zaplacená a nezapsaná přihláška se připomíná **každý týden** a sama se nezruší.
+- Když objednávku v obchodě zrušíte nebo vrátíte, údaje se po **60 dnech** smažou.
+  Trvalým smazáním objednávky se smažou hned při nejbližší denní kontrole.
 
 Lhůty hlídá web, jen dokud je WooCommerce zapnutý. Než ho vypnete, otevřené
 přihlášky vyřiďte.
@@ -169,6 +176,16 @@ takový symbol přijít omylem.
 Rodná čísla a ostatní údaje z přihlášky jsou v databázi zašifrované. V objednávce
 je jen to, co je potřeba k platbě: jména členů, adresa, e-mail,
 telefon a částky. V e-mailech rodné číslo není nikdy.
+
+Na zpracování údajů se web neptá jako na souhlas, jen o něm informuje: rodné číslo
+vyžaduje evidence KČT a bez něj členství nevznikne. Výjimkou je průkaz ZTP. Je to
+údaj o zdraví, proto je nepovinný a souhlas je přímo v textu zaškrtávátka.
+
+**Nástroje → Export osobních údajů** a **Výmaz osobních údajů** počítají
+i s otevřenými přihláškami. Výmaz zruší nezaplacenou přihlášku plátce, ostatní
+ohlásí k ručnímu vyřízení. Objednávky maže WooCommerce, jen když to povolíte ve
+**WooCommerce → Nastavení → Účty & Soukromí**. Tam se nastavuje i doba, po které
+se staré objednávky zbaví osobních údajů. Dokud ji nevyplníte, zůstávají napořád.
 
 Pole *Ulice*, *Číslo popisné* a *Obec* nabízejí adresy z registru adres RÚIAN,
 který vede ČÚZK. Prohlížeč zájemce mu posílá ulici, čísla domu a obec nebo PSČ,

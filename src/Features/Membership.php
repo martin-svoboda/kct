@@ -7,8 +7,10 @@ use Kct\Membership\AccessLinks;
 use Kct\Membership\Applications;
 use Kct\Membership\Config;
 use Kct\Membership\CustomerEmails;
+use Kct\Membership\MemberEmail;
 use Kct\Membership\Notifier;
 use Kct\Membership\OrderFactory;
+use Kct\Membership\Privacy;
 use Kct\Membership\ProcessorEmail;
 use Kct\Membership\ReviewPage;
 use Kct\Membership\State;
@@ -41,8 +43,9 @@ class Membership {
 	const CANCEL_UNPAID_AFTER = 60 * DAY_IN_SECONDS;
 	const REMIND_PAID_EVERY   = 7 * DAY_IN_SECONDS;
 
-	/** Zaškrtávátko souhlasu na platební stránce. */
+	/** Zaškrtávátka na platební stránce: souhlas se stanovami a potvrzení za další osoby. */
 	const CONSENT_FIELD = 'kct_membership_consent';
+	const OTHERS_FIELD  = 'kct_membership_others';
 
 	/** Pořadí kroků přihlášky, viz šablona membership/steps. */
 	const STEP_PAYMENT = 1;
@@ -57,6 +60,7 @@ class Membership {
 		private CustomerEmails $customer_emails,
 		private ThankYouPage $thank_you_page,
 		private ReviewPage $review_page,
+		private Privacy $privacy,
 		private PluginUtils $utils,
 		private WordPressTemplate $template
 	) {
@@ -106,6 +110,7 @@ class Membership {
 
 		$this->customer_emails->setup();
 		$this->thank_you_page->setup();
+		$this->privacy->setup();
 	}
 
 	/**
@@ -290,8 +295,8 @@ class Membership {
 	}
 
 	/**
-	 * Obecný text obchodu o osobních údajích u přihlášky nahrazuje vlastní
-	 * souhlas, viz render_consent().
+	 * Obecný text obchodu o osobních údajích u přihlášky neplatí, o údajích
+	 * informuje už formulář.
 	 */
 	public function hide_shop_terms( mixed $show ): bool {
 		return (bool) $show && ! OrderFactory::is_membership( $this->pay_order() );
@@ -351,25 +356,29 @@ class Membership {
 	}
 
 	/**
-	 * Souhlas se stanovami a se zpracováním údajů. Dává se až u platby: kdo
-	 * nesouhlasí, nezaplatí, a nezaplacenou přihlášku denní kontrola zruší.
+	 * Souhlas se stanovami. Dává se až u platby: kdo nesouhlasí, nezaplatí,
+	 * a nezaplacenou přihlášku denní kontrola zruší.
 	 */
 	public function render_consent(): void {
-		if ( ! OrderFactory::is_membership( $this->pay_order() ) ) {
+		$order = $this->pay_order();
+
+		if ( ! OrderFactory::is_membership( $order ) ) {
 			return;
 		}
 
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- jen znovu zaškrtne pole po chybě; platbu ověřuje obchod.
 		$this->template->print(
 			'membership/consent',
 			null,
 			array(
-				'name'         => self::CONSENT_FIELD,
-				'statutes_url' => $this->config->statutes_url(),
-				'privacy_url'  => get_privacy_policy_url(),
-				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- jen znovu zaškrtne pole po chybě; platbu ověřuje obchod.
-				'checked'      => ! empty( $_POST[ self::CONSENT_FIELD ] ),
+				'name'           => self::CONSENT_FIELD,
+				'checked'        => ! empty( $_POST[ self::CONSENT_FIELD ] ),
+				'statutes_url'   => $this->config->statutes_url(),
+				'others_name'    => $this->has_other_persons( $order ) ? self::OTHERS_FIELD : '',
+				'others_checked' => ! empty( $_POST[ self::OTHERS_FIELD ] ),
 			)
 		);
+		// phpcs:enable
 	}
 
 	/**
@@ -381,14 +390,32 @@ class Membership {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce ověřil obchod před touto akcí.
-		if ( empty( $_POST[ self::CONSENT_FIELD ] ) ) {
-			wc_add_notice( __( 'Před zaplacením potvrďte souhlas se stanovami a se zpracováním osobních údajů.', 'kct' ), 'error' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce ověřil obchod před touto akcí.
+		$has_others = $this->has_other_persons( $order );
+		$agreed     = ! empty( $_POST[ self::CONSENT_FIELD ] );
+		$confirmed  = ! $has_others || ! empty( $_POST[ self::OTHERS_FIELD ] );
+		// phpcs:enable
 
+		if ( ! $agreed ) {
+			wc_add_notice( __( 'Před zaplacením potvrďte souhlas se stanovami.', 'kct' ), 'error' );
+		}
+
+		if ( ! $confirmed ) {
+			wc_add_notice( __( 'Před zaplacením potvrďte, že ostatní o přihlášce vědí.', 'kct' ), 'error' );
+		}
+
+		if ( ! $agreed || ! $confirmed ) {
 			return;
 		}
 
-		$order->add_order_note( __( 'Zájemce před platbou souhlasil se stanovami a se zpracováním osobních údajů včetně rodného čísla.', 'kct' ) );
+		/* translators: %s: adresa stanov. */
+		$note = sprintf( __( 'Zájemce před platbou souhlasil se stanovami: %s', 'kct' ), $this->config->statutes_url() );
+
+		if ( $has_others ) {
+			$note .= "\n" . __( 'Potvrdil také, že ostatní osoby o přihlášce vědí a že děti přihlašuje jako zákonný zástupce nebo s jeho souhlasem.', 'kct' );
+		}
+
+		$order->add_order_note( $note );
 	}
 
 	/**
@@ -432,6 +459,7 @@ class Membership {
 	 */
 	public function add_email( array $emails ): array {
 		$emails[ ProcessorEmail::KEY ] = new ProcessorEmail( $this->links );
+		$emails[ MemberEmail::KEY ]    = new MemberEmail();
 
 		return $emails;
 	}
@@ -473,6 +501,7 @@ class Membership {
 
 		if ( in_array( $from, array( 'pending', 'failed' ), true ) && ( $is_paid || 'on-hold' === $to ) ) {
 			$this->notifier->notify( $is_paid ? Notifier::EVENT_PAID : Notifier::EVENT_NEW, $application, $order, $this->applications->actor() );
+			$this->notifier->inform_members( $this->applications->data( $application )['persons'] ?? array(), $order );
 
 			return;
 		}
@@ -494,7 +523,9 @@ class Membership {
 	/**
 	 * Lhůty: připomínky zpracovatelům a zrušení toho, co nikdo nezaplatil.
 	 *
-	 * Zaplacená přihláška se sama nikdy nezruší ani nesmaže.
+	 * Zaplacená přihláška se sama nikdy nezruší ani nesmaže. Když se peníze
+	 * vrátí, není ke zápisu důvod a údaje se smažou po stejné lhůtě jako
+	 * u nezaplacené.
 	 */
 	public function check_deadlines(): void {
 		$now = time();
@@ -514,6 +545,13 @@ class Membership {
 
 			// Datum platby zůstává i po vrácení peněz nebo přesunu do koše, stav ne.
 			if ( $order->is_paid() || $paid_at ) {
+				$returned_at = $order->has_status( array( 'cancelled', 'refunded', 'trash' ) ) ? $order->get_date_modified()?->getTimestamp() : null;
+
+				if ( $returned_at && $now - $returned_at >= self::CANCEL_UNPAID_AFTER ) {
+					$this->applications->close( $application, State::CANCELLED, '' );
+					continue;
+				}
+
 				if ( $now - max( $application->reminded_at, (int) $paid_at ) >= self::REMIND_PAID_EVERY ) {
 					$this->notifier->notify( $order->is_paid() ? Notifier::EVENT_UNHANDLED : Notifier::EVENT_RETURNED, $application, $order );
 					$this->applications->mark_reminded( $application );
@@ -532,6 +570,13 @@ class Membership {
 		$order = wc_get_order( absint( get_query_var( 'order-pay', get_query_var( 'order-received' ) ) ) );
 
 		return $order instanceof WC_Order ? $order : null;
+	}
+
+	/** Jestli jsou v přihlášce i jiní lidé než plátce. */
+	private function has_other_persons( WC_Order $order ): bool {
+		$application = $this->applications->find_by_order( $order );
+
+		return $application && count( $this->applications->data( $application )['persons'] ?? array() ) > 1;
 	}
 
 	private function is_membership_transfer( mixed $gateway_id ): bool {

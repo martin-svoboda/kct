@@ -71,12 +71,14 @@ class MembershipFormBlock {
 			'blocks/membership-form',
 			null,
 			array(
-				'field'       => array( $this, 'field' ),
-				'person'      => $person,
-				'steps'       => $this->steps( 0 ),
-				'year'        => $this->config->year(),
-				'price_list'  => $this->price_list( $prices ),
-				'script_data' => $this->script_data(),
+				'field'        => array( $this, 'field' ),
+				'person'       => $person,
+				'steps'        => $this->steps( 0 ),
+				'year'         => $this->config->year(),
+				'price_list'   => $this->price_list( $prices ),
+				'privacy_text' => Config::birth_number_notice(),
+				'privacy_url'  => get_privacy_policy_url(),
+				'script_data'  => $this->script_data(),
 			)
 		);
 	}

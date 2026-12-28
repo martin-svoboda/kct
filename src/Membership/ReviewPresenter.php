@@ -72,7 +72,7 @@ class ReviewPresenter {
 	}
 
 	/** @return array<int,array{heading:string,rows:array<string,string>}> */
-	private function persons( array $data ): array {
+	public function persons( array $data ): array {
 		$countries  = WC()->countries->get_countries();
 		$head       = $data['persons'][0];
 		$head_name  = trim( $head['first_name'] . ' ' . $head['last_name'] );

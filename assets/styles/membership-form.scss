@@ -433,6 +433,14 @@ $membership-gap: 14px;
 		margin-top: 16px;
 	}
 
+	// Proč web chce rodné číslo, nad tlačítkem k odeslání.
+	&__privacy {
+		margin: 18px 0 0;
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--text-muted);
+	}
+
 	&__actions {
 		display: flex;
 		flex-direction: column;
@@ -760,7 +768,7 @@ $membership-gap: 14px;
 		list-style: none;
 	}
 
-	// Souhlas se stanovami a s rodným číslem před zaplacením.
+	// Souhlas se stanovami a potvrzení za další osoby před zaplacením.
 	.kct-membership-consent {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
@@ -911,6 +919,10 @@ $membership-gap: 14px;
 
 		.kct-membership-consent {
 			margin: 20px 0 0;
+
+			+ .kct-membership-consent {
+				margin-top: 0;
+			}
 
 			label {
 				line-height: 1.45;

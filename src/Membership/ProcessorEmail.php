@@ -65,7 +65,7 @@ class ProcessorEmail extends WC_Email {
 			),
 			Notifier::EVENT_RETURNED  => array(
 				__( 'Zaplacená objednávka byla zrušena', 'kct' ),
-				__( 'Objednávka k zaplacené přihlášce byla v obchodě zrušena nebo vrácena. Přihláška na webu zůstává otevřená, rozhodněte, co s ní.', 'kct' ),
+				__( 'Objednávka k zaplacené přihlášce byla v obchodě zrušena nebo vrácena. Přihláška na webu zůstává otevřená, rozhodněte, co s ní. Jinak její údaje web po čase smaže.', 'kct' ),
 			),
 			Notifier::EVENT_LATE      => array(
 				__( 'Platba ke zrušené přihlášce', 'kct' ),

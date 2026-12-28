@@ -21,7 +21,7 @@ class OrderFactory {
 
 	/**
 	 * Rozdělí název položky z label() na jméno člověka a samotnou položku:
-	 * „Členský příspěvek 2027, dospělý – Jana Dvořáková“. Jméno je za
+	 * „Členský příspěvek 2027 – Jana Dvořáková“. Jméno je za
 	 * poslední pomlčkou; bez ní zůstane prázdné.
 	 *
 	 * @return array{name:string, detail:string}
@@ -130,13 +130,11 @@ class OrderFactory {
 			case Pricing::FAMILY_MEMBER:
 				/* translators: 1: rok, 2: jméno člena. */
 				return sprintf( __( 'Členský příspěvek %1$d, rodina, člen – %2$s', 'kct' ), $year, $name );
-			case Pricing::DISABLED:
-				// Údaj o zdraví je v přihlášce zašifrovaný, do objednávky a e-mailů nesmí.
-				/* translators: 1: rok, 2: jméno člena. */
-				return sprintf( __( 'Členský příspěvek %1$d – %2$s', 'kct' ), $year, $name );
 		}
 
-		/* translators: 1: rok, 2: věková kategorie, 3: jméno člena. */
-		return sprintf( __( 'Členský příspěvek %1$d, %2$s – %3$s', 'kct' ), $year, Config::categories()[ $line['type'] ], $name );
+		// Bez kategorie u všech: kdyby chyběla jen u průkazu ZTP, prozradila by údaj
+		// o zdraví, který do objednávky a e-mailů nesmí.
+		/* translators: 1: rok, 2: jméno člena. */
+		return sprintf( __( 'Členský příspěvek %1$d – %2$s', 'kct' ), $year, $name );
 	}
 }

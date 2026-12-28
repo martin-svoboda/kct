@@ -30,7 +30,7 @@ class MembershipModel extends Model {
 	#[Column( type: Column::TEXT )]
 	public array $payload = array();
 
-	/** Vznik přihlášky, a tedy i udělení souhlasů — bez nich nevznikne. */
+	/** Odeslání formuláře. Souhlas se stanovami přichází až na platební stránce, zapisuje se k objednávce. */
 	#[Column( type: Column::BIGINT )]
 	public int $created_at = 0;
 

@@ -251,8 +251,10 @@ $address_list = 'kct-person-' . $index . '-address-list';
 		$field(
 			'disabled',
 			array(
-				'label' => __( 'Má průkaz ZTP nebo ZTP/P', 'kct' ),
+				// Údaj o zdraví: souhlas je přímo v popisku, zaškrtnutím ho člověk dává výslovně.
+				'label' => __( 'Má průkaz ZTP nebo ZTP/P a souhlasí s jeho uvedením v evidenci KČT', 'kct' ),
 				'type'  => 'checkbox',
+				'help'  => __( 'Nepovinné. Použijeme ho pro výši příspěvku a zápis do evidence.', 'kct' ),
 			)
 		);
 
