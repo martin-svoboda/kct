@@ -52,7 +52,6 @@ final class BlocksManager {
 
 	public function editor_styles() {
 		add_theme_support( 'editor-styles' );
-		add_theme_support( 'dark-editor-style' );
 		add_editor_style( 'editor-style.css' );
 	}
 

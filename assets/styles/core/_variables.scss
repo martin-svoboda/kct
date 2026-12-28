@@ -20,6 +20,10 @@
 	--primary-contrast: #fff;
 	--hero-eyebrow: #8fd0ff;
 	--line: #eef1f5;
+	// Obrys formulářových polí. Sdílený, ne ze skinu: --line je dělicí čára
+	// a obrys pole s ní splývá s plochou. Pole musí být vidět (WCAG 1.4.11
+	// žádá 3:1 proti --surface, --surface-alt i --page-bg každého skinu).
+	--field-border: #7b8794;
 	// Zaoblení — jedna decentní škála (sm/md/lg). Ostatní tokeny z ní vychází,
 	// ať je to konzistentní a spíš lehké než masivní.
 	--radius-sm: 6px;   // chipy, tagy, inputy, drobné ovládání
