@@ -1,7 +1,7 @@
 === Šablona KČT ===
 Requires at least: 6.5
 Tested up to: 7.1
-Requires PHP: 8.0
+Requires PHP: 8.1
 Stable tag: KCT_VERSION
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -28,6 +28,11 @@ Nápověda pro správce webu je na https://napoveda.sokct.cz.
 Čísla verzí začínají u 2.0.0, kterou se šablona začala vydávat veřejně.
 Podrobněji, s obrázky a odkazy, totéž popisuje
 https://napoveda.sokct.cz/spravce/zmeny-v-sablone/.
+
+= 2.4.1 =
+
+* Plugin vyžaduje PHP 8.1. Dosud uváděl 8.0, na které nefunguje.
+* Výraznější obrys mají i pole ve filtru akcí a hledání v hlavičce.
 
 = 2.4.0 =
 

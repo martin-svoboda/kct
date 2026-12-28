@@ -16,6 +16,13 @@ Historie začíná u verze 2.0.0, kterou se šablona začala vydávat veřejně.
 Předchozí vydání vznikala jen pro weby provozované přímo autorem šablony a
 zpětně se nedoplňují — všechno, co uměla, je součástí verze 2.0.0.
 
+## 2.4.1 — 28. 12. 2026
+
+- **Plugin vyžaduje PHP 8.1.** Dosud uváděl 8.0, na které nefunguje.
+
+- **Výraznější obrys mají i zbylá pole.** Ve verzi 2.4.0 chyběl ve filtru akcí
+  a v hledání v hlavičce.
+
 ## 2.4.0 — 28. 12. 2026
 
 - **Přihlášky nových členů přes web.** Zájemce vyplní formulář, hned zaplatí QR
@@ -40,8 +47,8 @@ zpětně se nedoplňují — všechno, co uměla, je součástí verze 2.0.0.
 - **Pole košíku a pokladny už nejsou tmavá.** Šablona se WordPressu hlásila
   jako tmavá, a bloky WooCommerce proto kreslily šedá pole s bílým písmem.
 
-- **Formulářová pole mají výraznější obrys.** Platí pro všechna pole na webu,
-  ve všech vzhledech; dřív s okolím splývala.
+- **Formulářová pole mají výraznější obrys.** Platí ve všech vzhledech; dřív
+  s okolím splývala.
 
 Kdo přihlášky přes web nechce, nemusí nastavovat nic.
 
