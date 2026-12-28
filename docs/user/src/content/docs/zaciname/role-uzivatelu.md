@@ -30,6 +30,9 @@ vždy jen pro ten jeden web. Je-li web součástí sítě více webů, neplynou 
 - **Administrátor** — vedle obsahu má i celý web: vzhled, menu, widgety,
   uživatele a nastavení včetně **KČT → Nastavení**.
 
+Na webu, který přijímá [členské přihlášky](/funkce/clenstvi/), přibude ještě
+role **Evidence členů**. Vidí jen přihlášky a nic jiného na webu nesmí.
+
 ## Co komu přidělit na webu odboru
 
 Pro běžný odbor stačí dvě role:

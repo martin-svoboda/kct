@@ -23,6 +23,12 @@ umí spolupracovat — sama mu dodává údaje o akcích a sdílecí obrázky. I
 je volitelná: web funguje i bez něj, s ním se dá do výsledků vyhledávání mluvit
 podrobněji. Podrobnosti jsou na stránce [SEO](/funkce/seo/).
 
+## WooCommerce a WPify Woo
+
+Potřebuje je jen odbor, který chce přes web
+[přijímat členské přihlášky](/funkce/clenstvi/) nebo [prodávat](/funkce/obchod/). WooCommerce se
+stará o objednávky a platby, WPify Woo přidává QR kód k bankovnímu převodu.
+
 ## Query Monitor
 
 Ladicí nástroj, který ukazuje databázové dotazy, chyby PHP a průběh
