@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kct/membership-form",
+	"title": "Členská přihláška",
+	"category": "kct",
+	"icon": "id-alt",
+	"description": "Formulář pro nové členy s výpočtem příspěvku a platbou přes WooCommerce.",
+	"textdomain": "kct",
+	"supports": {
+		"html": false,
+		"customClassName": false,
+		"multiple": false,
+		"reusable": false
+	}
+}

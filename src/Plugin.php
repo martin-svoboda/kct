@@ -4,6 +4,7 @@ namespace Kct;
 
 use Kct\Facebook\ShareState;
 use Kct\Features\FacebookShare;
+use Kct\Features\Membership;
 use Kct\Features\Turinka;
 use Kct\Managers\ApiManager;
 use Kct\Managers\BlocksManager;
@@ -11,6 +12,7 @@ use Kct\Managers\FeaturesManager;
 use Kct\Managers\PostTypesManager;
 use Kct\Managers\RepositoryManager;
 use Kct\Managers\SnippetsManager;
+use Kct\Membership\Applications;
 
 final class Plugin {
 	public function __construct(
@@ -86,6 +88,8 @@ final class Plugin {
 		wp_unschedule_hook( 'kct_update_events' );
 		wp_unschedule_hook( FacebookShare::CRON_HOOK );
 		wp_unschedule_hook( Turinka::CRON_HOOK );
+		wp_unschedule_hook( Membership::DAILY_HOOK );
+		wp_unschedule_hook( Applications::PAYMENT_LINK_HOOK );
 
 		delete_option( FacebookShare::TOKEN_ERROR_OPTION );
 

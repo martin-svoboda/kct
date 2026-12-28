@@ -7,6 +7,8 @@ use Kct\Features\AdminMenu;
 use Kct\Facebook\Credentials;
 use Kct\Features\FacebookShare;
 use Kct\Help\DocsLinks;
+use Kct\Membership\Config as MembershipConfig;
+use Kct\Membership\Pricing;
 use Kct\Repositories\SettingsRepository;
 use Kct\Features\Turinka as TurinkaFeature;
 use Kct\Turinka\Embed;
@@ -43,7 +45,8 @@ class Settings {
 		CustomFields $wcf,
 		private Credentials $credentials,
 		private DocsLinks $docs,
-		private TokenStore $turinka
+		private TokenStore $turinka,
+		private MembershipConfig $membership
 	) {
 		$this->wcf = $wcf;
 
@@ -93,6 +96,7 @@ class Settings {
 
 		$settings = array_merge( $fields, $this->facebook_fields() );
 		$settings = array_merge( $settings, $this->turinka_fields() );
+		$settings = array_merge( $settings, $this->membership_fields() );
 
 		// Nastavení sedí pod vlastním menu šablony, ne pod obecným Nastavením:
 		// patří k přehledům, se kterými se používá, a v menu jsou tím pádem
@@ -115,6 +119,7 @@ class Settings {
 				'obecne'   => 'Obecné',
 				'facebook' => 'Facebook',
 				'turinka'  => 'Turinka',
+				'clenstvi' => 'Členství',
 			),
 		) );
 	}
@@ -338,6 +343,156 @@ class Settings {
 		}
 
 		return $fields;
+	}
+
+	/**
+	 * Sekce „Členství“ — příjem přihlášek, ceník a přístup zpracovatelů.
+	 *
+	 * Žádná cena ani věková hranice tu není předvyplněná: každý odbor má vlastní.
+	 */
+	private function membership_fields(): array {
+		$fields = array(
+			array(
+				'id'    => 'membership_section',
+				'title' => __( 'Členské přihlášky', 'kct' ),
+				'type'  => 'title',
+			),
+			array(
+				'id'      => 'membership_docs',
+				'type'    => 'html',
+				'content' => '<p>' . $this->docs->inline_link( 'membership', __( 'Jak přihlášky nastavit', 'kct' ) ) . '</p>',
+			),
+		);
+
+		if ( ! $this->membership->has_woocommerce() ) {
+			$fields[] = array(
+				'id'      => 'membership_missing',
+				'type'    => 'html',
+				'content' => '<p>' . esc_html__( 'Přihlášky se platí přes WooCommerce. Nainstalujte a zapněte tento plugin, potom se tu ukáže nastavení.', 'kct' ) . '</p>',
+			);
+		} else {
+			$fields = array_merge( $fields, $this->membership_price_fields(), $this->membership_access_fields() );
+		}
+
+		foreach ( $fields as $index => $field ) {
+			$fields[ $index ]['tab'] = 'clenstvi';
+		}
+
+		return $fields;
+	}
+
+	private function membership_price_fields(): array {
+		// Schválně ne `number`: to z vymazaného pole udělá v prohlížeči nulu, tedy
+		// členství nebo předplatné zdarma. Čísla ověřuje Config.
+		$price = array(
+			'type'       => 'text',
+			'attributes' => array( 'inputmode' => 'decimal' ),
+		);
+
+		$categories = array();
+
+		foreach ( MembershipConfig::categories() as $id => $title ) {
+			$categories[] = array(
+				'id'    => $id,
+				'title' => $title,
+			) + $price;
+		}
+
+		// Pole `columns` hodnoty nezanořuje, ceník se ukládá jako jedna úroveň.
+		$items = array(
+			array(
+				'id'      => 'general_row',
+				'type'    => 'columns',
+				'columns' => count( $categories ),
+				'items'   => array(
+					array(
+						'id'    => 'year',
+						'title' => __( 'Platí od roku', 'kct' ),
+						'type'  => 'number',
+						'min'   => 2000,
+						'max'   => 2100,
+					),
+					array(
+						'id'          => Pricing::MAGAZINE,
+						'title'       => __( 'Předplatné časopisu Turista', 'kct' ),
+						'column_span' => 2,
+					) + $price,
+				),
+			),
+			array(
+				'id'    => 'membership_title',
+				'title' => __( 'Ceník členství', 'kct' ),
+				'type'  => 'title',
+			),
+			array(
+				'id'      => 'membership_row',
+				'type'    => 'columns',
+				'columns' => count( $categories ),
+				'items'   => $categories,
+			),
+		);
+
+		return array(
+			array(
+				'title' => __( 'Příjem přihlášek', 'kct' ),
+				'label' => __( 'Přijímat nové přihlášky přes web.', 'kct' ),
+				'desc'  => __( 'Formulář vložíte do stránky blokem Členská přihláška. Vypnutím se zastaví jen nové přihlášky, rozpracované se dají dokončit.', 'kct' ),
+				'id'    => MembershipConfig::ENABLED,
+				'type'  => 'toggle',
+			),
+			array(
+				'title'   => __( 'Ceník', 'kct' ),
+				'desc'    => __( 'Od 1. prosince se přijímají členové na další rok. Použije se ceník s nejvyšším rokem, který už platí, takže ten příští můžete přidat předem. Prázdné ZdP se neuplatní a platí cena podle věku, bez ceny předplatného se časopis nenabízí.', 'kct' ),
+				'id'      => MembershipConfig::PRICE_LISTS,
+				'type'    => 'multi_group',
+				'buttons' => array( 'add' => __( 'Přidat ceník', 'kct' ) ),
+				'items'   => $items,
+			),
+		);
+	}
+
+	private function membership_access_fields(): array {
+		return array(
+			array(
+				'title' => __( 'Odkaz na stanovy', 'kct' ),
+				'desc'  => __( 'Zájemce s nimi souhlasí před zaplacením.', 'kct' ),
+				'id'    => MembershipConfig::STATUTES_URL,
+				'type'  => 'url',
+			),
+			array(
+				'title' => __( 'Heslo zpracovatelů', 'kct' ),
+				'desc'  => sprintf(
+					/* translators: %d: počet znaků. */
+					__( 'Společné heslo, které se zeptá každého, kdo otevře odkaz z e-mailu. Aspoň %d znaků. Předejte ho jinak než e-mailem. Uložené heslo je v poli skryté za tečkami; vyplněním nového se zruší.', 'kct' ),
+					MembershipConfig::PASSWORD_MIN_LENGTH
+				)
+				. ' ' . ( '' === $this->membership->password_hash()
+					? __( 'Zatím není nastavené.', 'kct' )
+					: __( 'Heslo je nastavené.', 'kct' ) ),
+				'id'         => MembershipConfig::PASSWORD_FIELD,
+				'type'       => 'password',
+				'attributes' => array(
+					// Kratší heslo by se neuložilo a dál by platilo staré.
+					'minLength'    => MembershipConfig::PASSWORD_MIN_LENGTH,
+					// Prohlížeč by sem jinak předvyplnil heslo k administraci a uložení by jím přepsalo to společné.
+					'autoComplete' => 'new-password',
+					// Uložený je jen otisk, vypsat heslo nejde. Tečky ukazují, že nastavené je.
+					'placeholder'  => '' === $this->membership->password_hash() ? '' : '••••••••••••',
+				),
+				// Jinak by z hesla zmizely znaky jako „<“ nebo „%20“. Ukládá se jen otisk.
+				'unfiltered' => true,
+			),
+			array(
+				'id'      => 'membership_recipients',
+				'type'    => 'html',
+				'content' => sprintf(
+					'<p>%s <a href="%s">%s</a></p>',
+					esc_html__( 'E-maily zpracovatelů se vyplňují u e-mailu „Členská přihláška“:', 'kct' ),
+					esc_url( admin_url( 'admin.php?page=wc-settings&tab=email' ) ),
+					esc_html__( 'WooCommerce → Nastavení → E-maily', 'kct' )
+				),
+			),
+		);
 	}
 
 	private function turinka_state_text( string $state ): string {

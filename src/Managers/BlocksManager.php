@@ -9,6 +9,7 @@ use Kct\Blocks\EyebrowBlock;
 use Kct\Blocks\ImageWithContentBlock;
 use Kct\Blocks\InfoBoxesBlock;
 use Kct\Blocks\InfoboxItemBlock;
+use Kct\Blocks\MembershipFormBlock;
 use Kct\Blocks\NewsBlock;
 use Kct\Blocks\TurinkaItemsBlock;
 // use Kct\Blocks\RoutesBlock;          trasy vypnuté, viz PostTypesManager
@@ -31,7 +32,8 @@ final class BlocksManager {
 		TurinkaItemsBlock $turinka_items_block,
 		ImageWithContentBlock $image_with_content_block,
 		InfoboxItemBlock $infobox_item_block,
-		EyebrowBlock $eyebrow_block
+		EyebrowBlock $eyebrow_block,
+		MembershipFormBlock $membership_form_block
 	) {
 		$this->utils         = $utils;
 		$this->asset_factory = $asset_factory;

@@ -1,0 +1,332 @@
+// Hlavička a děkovací stránka obchodu i přihlášky (Shop\ThankYouPage,
+// Membership\ThankYouPage). Třídy nesou jméno přihlášky, odkud pocházejí.
+// stylelint-disable no-descending-specificity
+
+.kct-membership-head {
+	margin: 0 0 28px;
+
+	.entry-title {
+		margin: 0;
+	}
+
+	&__lead {
+		max-width: 760px;
+		margin: 12px 0 0;
+		font-size: 16.5px;
+		line-height: 1.6;
+		color: var(--text-muted);
+	}
+
+	&--done {
+		display: flex;
+		gap: 22px;
+		align-items: center;
+	}
+
+	&__icon {
+		display: flex;
+		flex: 0 0 64px;
+		align-items: center;
+		justify-content: center;
+		width: 64px;
+		height: 64px;
+		color: #fff;
+		background: var(--kct-green);
+		border-radius: 50%;
+	}
+
+	@media (max-width: 600px) {
+
+		&--done {
+			align-items: flex-start;
+			gap: 14px;
+		}
+
+		&__icon {
+			flex-basis: 44px;
+			width: 44px;
+			height: 44px;
+
+			svg {
+				width: 22px;
+				height: 22px;
+			}
+		}
+	}
+}
+
+// Děkovací stránka: potvrzení a přehled obchodu nahrazuje hlavička
+// a platební údaje, viz Shop\ThankYouPage a Membership\ThankYouPage.
+article:has(.kct-membership-head--done) > .entry-header {
+	display: none;
+}
+
+.entry-content:has(.kct-membership-head--done) {
+	container: membership-done / inline-size;
+
+	.woocommerce-thankyou-order-received,
+	.woocommerce-order-overview {
+		display: none;
+	}
+
+	// Co pod souhrn přidá platební plugin, třeba stav převodu. Pluginy si
+	// okraje píšou přímo do atributu style, proto !important.
+	.woocommerce-order-overview + * {
+		margin-top: 28px !important;
+	}
+}
+
+.kct-membership-done {
+
+	&__payment {
+		display: grid;
+		gap: 24px;
+		margin: 0 0 32px;
+		padding: 20px 18px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-container);
+
+		@container membership-done (min-width: 640px) {
+			padding: 26px 28px;
+
+			&.has-qr {
+				grid-template-columns: 220px minmax(0, 1fr);
+				gap: 32px;
+				align-items: center;
+			}
+		}
+	}
+
+	&__qr {
+		text-align: center;
+
+		p {
+			margin: 10px 0 0;
+			font-size: 12.5px;
+			line-height: 1.5;
+			color: var(--text-muted);
+		}
+	}
+
+	&__qr-code {
+		display: inline-block;
+		padding: 14px;
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+
+		// Nadpis QR kódu z nastavení pluginu tu nahrazuje „Platební údaje“.
+		.wpify-woo-qr-payment_title-before,
+		.wpify-woo-qr-payment_title-after {
+			display: none;
+		}
+
+		// Plugin si QR kód vlastním stylem zmenšuje.
+		img.wpify-woo-qr-payment_code,
+		.wpify-woo-qr-payment_code img {
+			display: block !important;
+			width: 176px;
+			max-width: 100%;
+			height: auto;
+		}
+
+		.wpify-woo-qr-payment_code {
+			max-width: none;
+		}
+	}
+
+	&__title {
+		margin: 0 0 8px;
+		font-family: var(--font-head);
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.1;
+		text-transform: uppercase;
+		color: var(--text);
+	}
+
+	// Úzko: popisek a tlačítko nahoře, hodnota celá pod nimi, aby se číslo
+	// účtu nezalomilo. Široko vše v jednom řádku.
+	&__rows {
+		margin: 0;
+
+		> div {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				"label copy"
+				"value value";
+			gap: 6px 16px;
+			align-items: center;
+			padding: 14px 0;
+			border-top: 1px solid var(--line);
+
+			@container membership-done (min-width: 640px) {
+				grid-template-columns: 170px minmax(0, 1fr) auto;
+				grid-template-areas: "label value copy";
+			}
+		}
+
+		dt {
+			grid-area: label;
+			font-size: 13px;
+			font-weight: 700;
+			color: var(--text-muted);
+		}
+
+		dd {
+			grid-area: value;
+			margin: 0;
+			font-family: var(--font-head);
+			font-size: 21px;
+			font-weight: 600;
+			letter-spacing: 0.02em;
+			color: var(--text);
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__copy {
+		grid-area: copy;
+		padding: 6px 12px;
+		font-family: var(--font-body);
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--text);
+		background: var(--surface);
+		border: 1px solid var(--field-border);
+		border-radius: 999px;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--primary);
+			color: var(--primary);
+		}
+	}
+
+	&__next {
+		display: grid;
+		gap: 20px;
+		margin: 0 0 40px;
+		padding: 0;
+		list-style: none;
+
+		@container membership-done (min-width: 640px) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 28px;
+		}
+
+		li {
+			margin: 0;
+			padding-top: 14px;
+			font-size: 14.5px;
+			font-weight: 600;
+			line-height: 1.5;
+			color: var(--text);
+			border-top: 3px solid var(--kct-blue);
+
+			&:nth-child(2) {
+				border-top-color: var(--kct-yellow);
+			}
+
+			&:nth-child(3) {
+				border-top-color: var(--kct-green);
+			}
+		}
+
+		span {
+			display: block;
+			margin-bottom: 6px;
+			font-size: 11.5px;
+			font-weight: 800;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--text-faint);
+		}
+	}
+
+	&__summary {
+
+		ul {
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			list-style: none;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-container);
+		}
+
+		li {
+			display: flex;
+			gap: 16px;
+			justify-content: space-between;
+			margin: 0;
+			padding: 14px 22px;
+			font-size: 14.5px;
+			color: var(--text-muted);
+
+			+ li {
+				border-top: 1px solid var(--line);
+			}
+		}
+
+		strong {
+			color: var(--text);
+		}
+	}
+
+	&__amount {
+		flex: 0 0 auto;
+		font-weight: 700;
+		color: var(--text);
+	}
+
+	&__summary &__total {
+		font-weight: 800;
+		color: var(--text);
+		background: var(--surface-alt);
+	}
+}
+
+// Objednávka z obchodu: pod platebními údaji souhrn a vedle něj adresy.
+.kct-received__cols {
+	display: grid;
+	gap: 28px;
+	align-items: start;
+
+	@container membership-done (min-width: 760px) {
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	}
+
+	.kct-membership-done__summary {
+		margin: 0;
+	}
+}
+
+.kct-received__addresses section + section {
+	margin-top: 20px;
+}
+
+.kct-received__panel {
+	padding: 18px 16px 20px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+
+	@container membership-done (min-width: 640px) {
+		padding: 22px 24px 24px;
+	}
+}
+
+.kct-address {
+	margin: 0;
+	font-size: 15px;
+	font-style: normal;
+	line-height: 1.75;
+	color: var(--text-muted);
+}

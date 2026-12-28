@@ -15,6 +15,7 @@ import '../blocks/news';
 import '../blocks/infobox';
 import '../blocks/infobox-item';
 import '../blocks/eyebrow';
+import '../blocks/membership-form';
 
 // Styl sloupců „Karty stejné výšky“ – karty uvnitř se roztáhnou na jednotnou výšku.
 // Použij na řádek sloupců s Info kartami; jinde (karta vedle jiného obsahu) nezapínej.

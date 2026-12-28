@@ -1,0 +1,949 @@
+// Členská přihláška a platební stránky WooCommerce.
+// Barvy, písma i zaoblení jsou tokeny vzhledu, takže formulář sedí
+// do všech tří stylů. Pole a tlačítka stylují core/components.
+// Rozložení se řídí šířkou formuláře, ne okna: na stránce s postranním
+// panelem je úzký i na velkém monitoru. Úzká šíře je výchozí, širší
+// přidávají kontejnery.
+
+// Pravidla pro pole, zaškrtávátka a nápovědu míří na různé prvky
+// (:not() a vnoření je oddělují), sestupná specificita je tu falešný poplach.
+// stylelint-disable no-descending-specificity
+
+$membership-error: #b3261e;
+// Úzké pole: popisek „Číslo orientační“ i titul „doc. MUDr.“. Široké pole
+// (Občanství, Telefon, Země) jsou dvě úzká s mezerou, tedy 254 px.
+$membership-narrow: 120px;
+$membership-gap: 14px;
+
+.kct-membership {
+	container: membership / inline-size;
+
+	// Vzhled ostatních pravidel `hidden` přebíjí, `display` mřížky by ho zrušil.
+	[hidden] {
+		display: none !important;
+	}
+
+	&__intro {
+		margin: 0 0 18px;
+		color: var(--text-muted);
+	}
+
+	&__layout {
+		display: block;
+	}
+
+	&__aside {
+		display: none;
+	}
+
+	@container membership (min-width: 1000px) {
+
+		&__layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 340px;
+			gap: 36px;
+			align-items: start;
+		}
+
+		&__aside {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			position: sticky;
+			top: 100px; // pod stickovanou hlavičkou, jako filtr akcí
+		}
+
+		&__bar {
+			display: none !important;
+		}
+	}
+
+	// Osoba
+	&__persons {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	&__person {
+		container: person / inline-size;
+		position: relative;
+		min-width: 0;
+		margin: 0;
+		padding: 22px 24px 24px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-card);
+	}
+
+	// Legenda fieldsetu se jinak kreslí do rámečku; float ji vrátí do toku.
+	&__title {
+		float: left;
+		width: 100%;
+		margin: 0 0 14px;
+		padding: 0 140px 0 0;
+		font-family: var(--font-head);
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.2;
+		text-transform: uppercase;
+		color: var(--text);
+
+		+ * {
+			clear: both;
+		}
+	}
+
+	.button.kct-membership__remove {
+		position: absolute;
+		top: 18px;
+		right: 24px;
+		padding: 10px 18px;
+		font-size: 13px;
+	}
+
+	&__family {
+		clear: both;
+		margin-bottom: 4px;
+		padding: 12px 14px;
+		background: var(--surface-alt);
+		border-radius: var(--radius-sm);
+	}
+
+	&__subhead {
+		margin: 22px 0 12px;
+		padding-top: 18px;
+		border-top: 1px solid var(--line);
+		font-family: var(--font-head);
+		font-size: 17px;
+		font-weight: 600;
+		text-transform: uppercase;
+		color: var(--text);
+	}
+
+	// Mřížky polí. Šířky jsou z obsahu: úzká pole na tituly a čísla,
+	// široká na výběr země, zbytek pro jména, ulici a e-mail. Okraje
+	// řádků lícují.
+	&__names,
+	&__details,
+	&__address,
+	&__options {
+		display: grid;
+		gap: $membership-gap;
+		align-items: start;
+		margin-top: $membership-gap;
+	}
+
+	&__names {
+		clear: both;
+		grid-template-columns: $membership-narrow minmax(0, 1fr) $membership-narrow;
+		grid-template-areas:
+			"tb fn fn"
+			"ln ln ta";
+	}
+
+	&__details {
+		grid-template-areas:
+			"rc"
+			"sx"
+			"ct"
+			"em"
+			"ph";
+	}
+
+	&__address {
+		position: relative; // pro seznam návrhů adres
+		margin-top: 0;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-areas:
+			"st st st st st st"
+			"hn hn on on pc pc"
+			"ci ci ci ci ci ci"
+			"pa pa pa cn cn cn";
+	}
+
+	.kct-membership__same + &__address {
+		margin-top: $membership-gap;
+	}
+
+	@container person (min-width: 600px) {
+
+		&__names {
+			grid-template-columns: $membership-narrow minmax(0, 1fr) minmax(0, 1fr) $membership-narrow;
+			grid-template-areas: "tb fn ln ta";
+		}
+
+		&__details,
+		&__address {
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) $membership-narrow $membership-narrow $membership-narrow;
+		}
+
+		&__details {
+			grid-template-areas:
+				"rc sx sx ct ct"
+				"em em em ph ph";
+		}
+
+		&__address {
+			grid-template-areas:
+				"st st st hn on"
+				"ci pa pc cn cn";
+		}
+
+		&__options {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	[data-wrap="title_before"] {
+		grid-area: tb;
+	}
+
+	[data-wrap="first_name"] {
+		grid-area: fn;
+	}
+
+	[data-wrap="last_name"] {
+		grid-area: ln;
+	}
+
+	[data-wrap="title_after"] {
+		grid-area: ta;
+	}
+
+	&__birth {
+		grid-area: rc;
+	}
+
+	[data-wrap="sex"] {
+		grid-area: sx;
+	}
+
+	[data-wrap="citizenship"] {
+		grid-area: ct;
+	}
+
+	[data-wrap="email"] {
+		grid-area: em;
+	}
+
+	[data-wrap="phone"] {
+		grid-area: ph;
+	}
+
+	[data-wrap="street"] {
+		grid-area: st;
+	}
+
+	[data-wrap="house_number"] {
+		grid-area: hn;
+	}
+
+	[data-wrap="orientation_number"] {
+		grid-area: on;
+	}
+
+	[data-wrap="city"] {
+		grid-area: ci;
+	}
+
+	[data-wrap="city_part"] {
+		grid-area: pa;
+	}
+
+	[data-wrap="postcode"] {
+		grid-area: pc;
+	}
+
+	[data-wrap="country"] {
+		grid-area: cn;
+	}
+
+	// Pole
+	&__field {
+		min-width: 0;
+
+		> label,
+		legend {
+			display: block;
+			margin: 0 0 7px;
+			padding: 0;
+			font-size: 13.5px;
+			font-weight: 700;
+			color: var(--text);
+		}
+
+		input:not([type="checkbox"], [type="radio"]),
+		select {
+			width: 100%;
+			min-height: 44px;
+			box-sizing: border-box;
+		}
+
+		[aria-invalid] {
+			border-color: $membership-error;
+			box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
+		}
+
+		fieldset {
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+	}
+
+	&__required {
+		color: var(--kct-red);
+	}
+
+	&__help,
+	&__error {
+		margin: 7px 0 0;
+		font-size: 12.5px;
+		line-height: 1.5;
+	}
+
+	&__help {
+		color: var(--text-muted);
+	}
+
+	&__error {
+		font-weight: 600;
+		color: $membership-error;
+	}
+
+	&__birth > &__help:empty {
+		display: none;
+	}
+
+	// Návrhy adres; svislou polohu pod aktivním polem nastavuje skript.
+	&__suggest {
+		position: absolute;
+		left: 0;
+		right: 0;
+		z-index: 20;
+		max-height: 300px;
+		margin: 0;
+		padding: 4px;
+		overflow-y: auto;
+		list-style: none;
+		background: var(--surface);
+		border: 1px solid var(--field-border);
+		border-radius: var(--radius-sm);
+		box-shadow: var(--shadow-overlay);
+
+		li {
+			padding: 10px 12px;
+			font-size: 14.5px;
+			line-height: 1.4;
+			color: var(--text);
+			border-radius: var(--radius-sm);
+			cursor: pointer;
+
+			&:hover,
+			&[aria-selected="true"] {
+				background: var(--surface-alt);
+			}
+
+			&[aria-selected="true"] {
+				outline: 2px solid var(--primary);
+				outline-offset: -2px;
+			}
+		}
+	}
+
+	&__radios {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 22px;
+
+		label {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			min-height: 44px;
+			font-size: 14.5px;
+			font-weight: 600;
+			color: var(--text);
+			cursor: pointer;
+		}
+
+		input {
+			width: 20px;
+			height: 20px;
+			margin: 0;
+			accent-color: var(--primary);
+		}
+	}
+
+	&__field--checkbox {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0 12px;
+		align-items: start;
+
+		input {
+			width: 20px;
+			height: 20px;
+			margin: 2px 0 0;
+			accent-color: var(--primary);
+		}
+
+		label {
+			font-size: 14.5px;
+			font-weight: 600;
+			line-height: 1.45;
+			color: var(--text);
+			cursor: pointer;
+		}
+
+		.kct-membership__help,
+		.kct-membership__error {
+			grid-column: 2;
+			margin-top: 3px;
+		}
+	}
+
+	&__same {
+		margin: 3px 0 0 32px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__alert {
+		margin-bottom: 16px;
+		padding: 12px 14px;
+		font-size: 14.5px;
+		font-weight: 600;
+		line-height: 1.5;
+		background: #fdecef;
+		border: 1.5px solid $membership-error;
+		border-radius: var(--radius-sm);
+
+		a {
+			color: $membership-error;
+			text-decoration: underline;
+		}
+	}
+
+	&__guardian {
+		margin-top: 16px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-top: 16px;
+
+		.button {
+			width: 100%;
+		}
+	}
+
+	// Odesílá lišta dole, dokud není místo na souhrn vedle formuláře.
+	&__submit {
+		display: none !important;
+	}
+
+	@container membership (min-width: 1000px) {
+
+		&__submit {
+			display: inline-flex !important;
+		}
+	}
+
+	// Souhrn příspěvku
+	&__summary {
+		padding: 22px 24px;
+		color: #fff;
+		background: var(--surface-invert);
+		border-radius: var(--radius-card);
+	}
+
+	&__summary-title {
+		margin: 10px 0 12px;
+		font-family: var(--font-head);
+		font-size: 26px;
+		font-weight: 600;
+		line-height: 1.1;
+		text-transform: uppercase;
+		color: #fff;
+	}
+
+	&__lines {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			justify-content: space-between;
+			gap: 14px;
+			padding: 11px 0;
+			border-top: 1px solid rgba(255, 255, 255, 0.14);
+			font-size: 14px;
+		}
+
+		// Jen popisek řádku; částka z obchodu má vnořené prvky vlastní.
+		strong,
+		li > span:first-child > span {
+			display: block;
+		}
+
+		li > span:first-child > span {
+			margin-top: 2px;
+			font-size: 12.5px;
+			color: #c4d0db;
+		}
+
+		li > span:last-child {
+			font-weight: 800;
+			white-space: nowrap;
+		}
+	}
+
+	&__pending {
+		margin: 0;
+		padding: 11px 0;
+		border-top: 1px solid rgba(255, 255, 255, 0.14);
+		font-size: 13.5px;
+		color: #c4d0db;
+	}
+
+	&__sum {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+		margin: 0;
+	}
+
+	&__summary &__sum {
+		margin-top: 6px;
+		padding-top: 14px;
+		border-top: 1px solid rgba(255, 255, 255, 0.14);
+	}
+
+	&__sum-label {
+		font-size: 12px;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #c4d0db;
+	}
+
+	&__sum-value {
+		font-family: var(--font-head);
+		font-size: 34px;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	&__summary-submit {
+		width: 100%;
+		margin-top: 20px;
+	}
+
+	&__note {
+		margin: 12px 0 0;
+		font-size: 12.5px;
+		line-height: 1.5;
+		color: #c4d0db;
+	}
+
+	&__prices {
+		padding: 18px 20px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-card);
+
+		.kct-membership__subhead {
+			margin: 0 0 8px;
+			padding: 0;
+			border: 0;
+		}
+
+		dl {
+			margin: 0;
+		}
+
+		div {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 7px 0;
+			border-top: 1px solid var(--line);
+			font-size: 13.5px;
+		}
+
+		dt {
+			color: var(--text-muted);
+		}
+
+		dd {
+			margin: 0;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+
+		p {
+			margin: 8px 0 0;
+			font-size: 13px;
+			color: var(--text-muted);
+		}
+	}
+
+	// Lišta s příspěvkem dole na úzké obrazovce
+	&__bar {
+		position: sticky;
+		bottom: 0;
+		z-index: 5;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: 20px;
+		padding: 12px 18px;
+		color: #fff;
+		background: var(--surface-invert);
+		border-radius: var(--radius-card);
+
+		.kct-membership__sum {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0;
+		}
+
+		.kct-membership__sum-value {
+			font-size: 26px;
+		}
+	}
+
+	// Past na roboty. Ne `display: none` — to hloupější z nich poznají.
+	&__website {
+		position: absolute;
+		left: -9999px;
+	}
+}
+
+// Kroky přihlášky; jsou i na platební a děkovací stránce.
+.kct-membership-steps {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 0 24px;
+	padding: 0;
+	list-style: none;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	&__step {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		color: var(--text-faint);
+
+		+ .kct-membership-steps__step::before {
+			content: "";
+			flex: 0 1 40px;
+			min-width: 12px;
+			height: 2px;
+			margin-right: 6px;
+			background: var(--line);
+		}
+
+		&.is-current,
+		&.is-done {
+			color: var(--text);
+		}
+	}
+
+	&__dot {
+		display: flex;
+		flex: 0 0 26px;
+		align-items: center;
+		justify-content: center;
+		width: 26px;
+		height: 26px;
+		font-size: 12px;
+		border: 1.5px solid var(--line);
+		border-radius: 50%;
+
+		.is-current & {
+			color: #fff;
+			background: var(--primary);
+			border-color: var(--primary);
+		}
+
+		.is-done & {
+			color: #fff;
+			background: var(--kct-green);
+			border-color: var(--kct-green);
+		}
+	}
+
+	@media (max-width: 480px) {
+		gap: 8px;
+		font-size: 12px;
+		letter-spacing: 0.04em;
+
+		&__step {
+			gap: 6px;
+		}
+	}
+}
+
+// Platební a děkovací stránka WooCommerce. Šablony obchodu se nepřepisují,
+// tohle jen srovná tabulku a platební metody s vzhledem webu.
+.woocommerce-order-pay,
+.woocommerce-order-received {
+
+	.shop_table {
+		width: 100%;
+		border-collapse: collapse;
+
+		th,
+		td {
+			padding: 0.75rem 0.5rem;
+			border-bottom: 1px solid var(--line);
+			text-align: left;
+			vertical-align: top;
+			white-space: nowrap;
+		}
+
+		.product-name {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+
+		tfoot th {
+			white-space: normal;
+		}
+	}
+
+	// Obchod barví platbu vlastní fialovou, proto delší selektor.
+	#payment {
+		background: none;
+
+		div.payment_box {
+			background: var(--surface);
+			border: 1px solid var(--line);
+
+			&::before {
+				content: none;
+			}
+		}
+
+		// S cizí šablonou token není a bílý text by zůstal bez pozadí.
+		.button.alt {
+			background: var(--primary, #0178a3);
+			color: #fff;
+		}
+	}
+
+	.wc_payment_methods,
+	.woocommerce-order-overview,
+	.wc-bacs-bank-details {
+		margin: 1.5rem 0;
+		padding: 1rem 1.25rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-card);
+		list-style: none;
+	}
+
+	// Souhlas se stanovami a s rodným číslem před zaplacením.
+	.kct-membership-consent {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0 12px;
+		align-items: start;
+		margin: 20px 0;
+
+		input {
+			width: 20px;
+			height: 20px;
+			margin: 2px 0 0;
+			accent-color: var(--primary);
+		}
+
+		label {
+			font-size: 14.5px;
+			font-weight: 600;
+			line-height: 1.45;
+			cursor: pointer;
+		}
+
+		a {
+			text-decoration: underline;
+		}
+	}
+}
+
+// Platební stránka přihlášky: vlevo způsob platby a souhlas, vpravo souhrn
+// přihlášky jako ve formuláři. Třídu na <body> přidává Features\Membership.
+// Hlavičku má s děkovací stránkou společnou core/components/order-received.
+.kct-membership-pay {
+
+	// Nadpis „Pokladna“ nahrazuje hlavička přihlášky.
+	.entry-header {
+		display: none;
+	}
+
+	.entry-content {
+		container: membership-pay / inline-size;
+	}
+
+	// Souhrn přihlášky tabulku obchodu nahrazuje.
+	// stylelint-disable-next-line selector-id-pattern -- id ze šablony obchodu
+	#order_review > .shop_table {
+		display: none;
+	}
+
+	.kct-membership-order {
+		margin-bottom: 24px;
+	}
+
+	@container membership-pay (min-width: 760px) {
+
+		.woocommerce {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 340px;
+			column-gap: 36px;
+			align-items: start;
+
+			> * {
+				grid-column: 1;
+			}
+
+			> .kct-membership-head {
+				grid-column: 1 / -1;
+			}
+
+			> .kct-membership-order {
+				grid-column: 2;
+				grid-row: 2 / span 3;
+				margin-bottom: 0;
+			}
+		}
+	}
+
+	&__heading {
+		margin: 0 0 18px;
+		font-family: var(--font-head);
+		font-size: 26px;
+		font-weight: 600;
+		line-height: 1.05;
+		text-transform: uppercase;
+		color: var(--text);
+	}
+
+	// Selektory s prvky a dvojí třídou přebíjejí výchozí styl pokladny obchodu.
+	#payment {
+		padding: 26px 28px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-card);
+
+		ul.wc_payment_methods.payment_methods {
+			margin: 0;
+			padding: 0;
+			background: none;
+			border: 0;
+		}
+
+		.wc_payment_method {
+			padding: 18px 20px;
+			background: color-mix(in srgb, var(--primary) 4%, var(--surface));
+			border: 2px solid var(--primary);
+			border-radius: var(--radius-card);
+
+			+ .wc_payment_method {
+				margin-top: 12px;
+			}
+
+			> label {
+				font-size: 16px;
+				font-weight: 800;
+				color: var(--text);
+			}
+
+			// Štítek QR vpravo u názvu, viz Features\Membership::transfer_icon().
+			&:has(.kct-membership-pay__qr) > label {
+				display: flex;
+				gap: 12px;
+				align-items: flex-start;
+				justify-content: space-between;
+				line-height: 1.35;
+			}
+		}
+
+		div.payment_box {
+			margin: 4px 0 0;
+			padding: 0;
+			font-size: 13.5px;
+			line-height: 1.55;
+			color: var(--text-muted);
+			background: none;
+			border: 0;
+
+			p {
+				margin: 0;
+			}
+		}
+
+		div.form-row {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 20px;
+			margin: 0;
+			padding: 0;
+		}
+
+		.kct-membership-consent {
+			margin: 20px 0 0;
+
+			label {
+				line-height: 1.45;
+			}
+		}
+
+		// Poznámka nad tlačítkem, tlačítko vlevo pod ní.
+		// stylelint-disable-next-line selector-id-pattern -- id ze šablony obchodu
+		#place_order {
+			order: 2;
+			float: none;
+			margin: 0;
+		}
+	}
+
+	&__qr {
+		flex: 0 0 auto;
+		padding: 4px 8px;
+		font-family: var(--font-head);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1;
+		color: var(--primary);
+		border: 1.5px solid var(--primary);
+		border-radius: 8px;
+	}
+
+	&__note {
+		order: 1;
+		max-width: 420px;
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.55;
+		color: var(--text-muted);
+	}
+}

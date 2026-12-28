@@ -52,6 +52,14 @@ class DocsLinks {
 			'/funkce/sdileni-na-facebook/'    => 'Sdílení na Facebook',
 			'/funkce/turinka/'                => 'Propojení s Turinkou',
 			'/spravce/bezpecnost/'            => 'Kam bezpečně uložit token',
+			'/funkce/clenstvi/'               => 'Členské přihlášky',
+		),
+		'kct_page_kct-prihlasky'       => array(
+			'/funkce/clenstvi/'               => 'Členské přihlášky',
+		),
+		// Totéž pro roli Evidence členů, která nemá nadřazenou položku KČT.
+		'toplevel_page_kct-prihlasky'  => array(
+			'/funkce/clenstvi/'               => 'Členské přihlášky',
 		),
 		'kct_page_kct-turinka-trasy'   => array(
 			'/funkce/turinka/'                => 'Propojení s Turinkou',
@@ -154,6 +162,7 @@ class DocsLinks {
 		'event_data'      => '/funkce/akce/',
 		'department_data' => '/funkce/odbory/',
 		'appearance'      => '/funkce/vzhled-webu/',
+		'membership'      => '/funkce/clenstvi/',
 	);
 
 	/**

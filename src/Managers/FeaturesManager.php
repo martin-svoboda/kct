@@ -16,6 +16,8 @@ use Kct\Features\FacebookShare;
 use Kct\Features\ImageMetadata;
 use Kct\Features\ImageUploads;
 use Kct\Features\Lightbox;
+use Kct\Features\Membership;
+use Kct\Features\MembershipOverview;
 use Kct\Features\OgImages;
 use Kct\Features\OpenGraph;
 // use Kct\Features\Routes;             trasy vypnuté, viz PostTypesManager
@@ -42,6 +44,8 @@ final class FeaturesManager {
 		DbEventShare $db_event_share,
 		Turinka $turinka,
 		TurinkaOverview $turinka_overview,
+		Membership $membership,
+		MembershipOverview $membership_overview,
 		AdminMenu $admin_menu,
 		AdminHelp $admin_help,
 		UpdateChecker $update_checker

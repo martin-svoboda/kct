@@ -88,7 +88,7 @@ final class ContactGuard {
 			return $content;
 		}
 
-		if ( is_admin() ) {
+		if ( is_admin() || $this->is_checkout() ) {
 			return $content;
 		}
 
@@ -175,6 +175,16 @@ final class ContactGuard {
 		);
 
 		return esc_html( trim( implode( '', $pieces ) ) );
+	}
+
+	/**
+	 * Pokladna, platební a děkovací stránka WooCommerce.
+	 *
+	 * Vypisují zákazníkovi jeho vlastní údaje a robot se k nim nedostane.
+	 * Přepsaná adresa by navíc rozbila formulář, do kterého ji obchod předvyplní.
+	 */
+	private function is_checkout(): bool {
+		return function_exists( 'is_checkout' ) && is_checkout();
 	}
 
 	/** Jde výstup někam, kde skript nepoběží? */

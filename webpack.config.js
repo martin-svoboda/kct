@@ -14,6 +14,8 @@ const config = {
 		'plugin': ['./assets/scripts/plugin.js', './assets/styles/plugin.scss'],
 		'map': ['./assets/apps/map.js'],
 		'events-archive': ['./assets/apps/events-archive.js'],
+		'membership-form': ['./assets/apps/membership-form.js'],
+		'transfer-copy': './assets/apps/transfer-copy.js',
 		'block-editor': './assets/scripts/block-editor.js',
 		'turinka-route': './assets/scripts/turinka-route.js',
 		'turinka-admin': './assets/scripts/turinka-admin.js',
