@@ -14,6 +14,7 @@ Plugin se šablonou pro weby odborů a oblastí Klubu českých turistů. Umí:
 
 * kalendář akcí z centrální Databáze turistických akcí KČT i z vlastních příspěvků,
 * evidenci odborů s mapou a vyhledáváním,
+* přihlášky nových členů s platbou přes WooCommerce,
 * propojení s aplikací Turinka — akce, trasy a místa,
 * sdílení akcí na facebookovou stránku odboru,
 * SEO a sdílecí obrázky pro akce i odbory,
@@ -27,6 +28,17 @@ Nápověda pro správce webu je na https://napoveda.sokct.cz.
 Čísla verzí začínají u 2.0.0, kterou se šablona začala vydávat veřejně.
 Podrobněji, s obrázky a odkazy, totéž popisuje
 https://napoveda.sokct.cz/spravce/zmeny-v-sablone/.
+
+= 2.4.0 =
+
+* Přihlášky nových členů přes web: formulář, výpočet příspěvku, platba přes WooCommerce a podklady pro evidenci KČT.
+* Nová role Evidence členů, která vidí jen přihlášky.
+* Obchod WooCommerce ve vzhledu webu: výpis, detail, košík, pokladna, účet i děkovací stránka.
+* Košík v hlavičce, jakmile má obchod zveřejněný produkt.
+* Platební údaje s QR kódem na děkovací stránce objednávky placené převodem.
+* Pole košíku a pokladny už nejsou tmavá.
+* Ochrana kontaktů vynechává pokladnu WooCommerce.
+* Formulářová pole mají výraznější obrys.
 
 = 2.3.0 =
 

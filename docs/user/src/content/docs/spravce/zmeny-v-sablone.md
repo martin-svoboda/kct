@@ -16,6 +16,35 @@ Historie začíná u verze 2.0.0, kterou se šablona začala vydávat veřejně.
 Předchozí vydání vznikala jen pro weby provozované přímo autorem šablony a
 zpětně se nedoplňují — všechno, co uměla, je součástí verze 2.0.0.
 
+## 2.4.0 — 28. 12. 2026
+
+- **Přihlášky nových členů přes web.** Zájemce vyplní formulář, hned zaplatí QR
+  kódem a zpracovatelé dostanou e-mail s podklady pro evidenci KČT. Potřebuje
+  WooCommerce a nastavení na záložce *Členství*. Viz
+  [Členské přihlášky](/funkce/clenstvi/).
+
+- **Nová role Evidence členů.** Vidí jen přihlášky, jinam na webu nesmí.
+
+- **Ochrana kontaktů vynechává pokladnu WooCommerce.** Zákazník tam vidí své
+  vlastní údaje.
+
+- **Obchod ve vzhledu webu.** Výpis, detail produktu, košík, pokladna, účet
+  zákazníka i děkovací stránka mají styly šablony místo stylů WooCommerce. Viz
+  [Obchod](/funkce/obchod/).
+
+- **Košík v hlavičce.** Objeví se, jakmile má obchod zveřejněný produkt.
+
+- **Platební údaje s QR kódem i u objednávek z obchodu.** Děkovací stránka
+  převodu ukazuje částku, účet a variabilní symbol s tlačítky *Kopírovat*.
+
+- **Pole košíku a pokladny už nejsou tmavá.** Šablona se WordPressu hlásila
+  jako tmavá, a bloky WooCommerce proto kreslily šedá pole s bílým písmem.
+
+- **Formulářová pole mají výraznější obrys.** Platí pro všechna pole na webu,
+  ve všech vzhledech; dřív s okolím splývala.
+
+Kdo přihlášky přes web nechce, nemusí nastavovat nic.
+
 ## 2.3.0 — 22. 11. 2026
 
 - **Kontakty jsou chráněné před sběrem.** E-mail ani telefon už ve stránce
