@@ -23,7 +23,7 @@ Jedno bez druhého nedává smysl, proto se vydávají spolu.
 ## Požadavky
 
 - WordPress 6.5 a novější
-- PHP 8.0 a novější
+- PHP 8.1 a novější
 - Rank Math je volitelný; bez něj si šablona vypíše vlastní SEO výstup sama
 
 ## Instalace

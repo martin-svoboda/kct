@@ -24,7 +24,7 @@ zapnuté obojí: plugin v přehledu **Pluginy** a šablona KČT ve **Vzhled →
 3. Plugin aktivovat.
 4. Ve **Vzhled → Šablony** aktivovat šablonu KČT.
 
-Plugin potřebuje PHP 8.0 nebo novější.
+Plugin potřebuje PHP 8.1 nebo novější.
 
 Je-li web součástí spravované sítě, instalaci ani aktivaci odbor neřeší — web
 dostane připravený.
