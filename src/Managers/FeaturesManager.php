@@ -20,6 +20,7 @@ use Kct\Features\Membership;
 use Kct\Features\MembershipOverview;
 use Kct\Features\OgImages;
 use Kct\Features\OpenGraph;
+use Kct\Features\Shop;
 // use Kct\Features\Routes;             trasy vypnuté, viz PostTypesManager
 use Kct\Features\Turinka;
 use Kct\Features\TurinkaOverview;
@@ -46,6 +47,7 @@ final class FeaturesManager {
 		TurinkaOverview $turinka_overview,
 		Membership $membership,
 		MembershipOverview $membership_overview,
+		Shop $shop,
 		AdminMenu $admin_menu,
 		AdminHelp $admin_help,
 		UpdateChecker $update_checker

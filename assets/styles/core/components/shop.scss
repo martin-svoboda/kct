@@ -1,0 +1,534 @@
+// Obchod — jen tokeny a vzory šablony, styly WooCommerce se nenačítají.
+// Karta produktu = karta výpisu příspěvků, tlačítka = .btn / .btn--ghost.
+
+// ── Košík v hlavičce (blok Mini košík): kruhové tlačítko jako hledání ──
+.site-header .header-cart {
+	flex: 0 0 auto;
+
+	.wc-block-mini-cart__button {
+		position: relative;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: var(--text);
+
+		&:hover {
+			background: rgba(0, 0, 0, 0.06);
+			transform: none;
+			filter: none;
+		}
+	}
+
+	.wc-block-mini-cart__quantity-badge {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.wc-block-mini-cart__icon {
+		width: 30px;
+		height: 30px;
+		margin: 0;
+	}
+
+	.wc-block-mini-cart__badge {
+		position: absolute;
+		top: 2px;
+		right: 0;
+		box-sizing: border-box;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border: 0;
+		border-radius: 999px;
+		// Barvy odznaku dopočítává skript bloku a píše je inline.
+		background: var(--kct-red) !important;
+		color: #fff !important;
+		font-size: 11px;
+		font-weight: 800;
+		line-height: 18px;
+		text-align: center;
+		transform: none;
+	}
+}
+
+@media (min-width: $large-screen) {
+
+	.site-header .container:has(> .header-cart) .site-nav {
+		margin-left: auto;
+	}
+
+	.site-header .header-cart {
+		margin-left: -16px;
+	}
+}
+
+@media (max-width: $large-screen) {
+
+	.site-header .container:has(> .header-cart) {
+		gap: 4px;
+
+		.header-cart {
+			order: 1;
+			margin-left: auto;
+		}
+
+		.menu-toggle {
+			order: 2;
+			margin-left: 0;
+		}
+	}
+}
+
+// ── Vysouvací košík ──
+// Rozvržení drží blok, šablona dodává písmo, barvy a tlačítka.
+.wc-block-mini-cart__drawer {
+	color: var(--text);
+	font-family: var(--font-body);
+
+	.wc-block-mini-cart__title {
+		font-family: var(--font-head);
+		font-size: 24px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	// Plochu skript bloku barví inline podle pozadí stránky.
+	.wp-block-woocommerce-mini-cart-contents {
+		background-color: var(--surface) !important;
+	}
+
+	.wp-block-woocommerce-mini-cart-title-items-counter-block {
+		color: var(--text-faint);
+		font-family: var(--font-body);
+		font-size: 15px;
+		font-weight: 600;
+		text-transform: none;
+	}
+
+	// „Zavřít“ je <button>: jinak by převzalo vzhled tlačítek šablony.
+	.wc-block-components-drawer__close {
+		border-radius: 50%;
+		transform: none;
+		filter: none;
+
+		// Kroužek musí zůstat uvnitř tlačítka, které leží až u okraje panelu.
+		// Třídy tlačítka navíc přebijí stín, který blok dává tlačítkům při focusu.
+		&.wc-block-components-button.wp-element-button:focus {
+			box-shadow: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: -8px;
+		}
+	}
+
+	.wc-block-components-product-name {
+		color: var(--text);
+		font-family: var(--font-head);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.wc-block-cart-item__remove-link {
+		color: var(--text-muted);
+		font-weight: 700;
+
+		&:hover {
+			color: var(--kct-red);
+		}
+	}
+
+	.wc-block-mini-cart__footer {
+		background: var(--surface-alt);
+	}
+
+	.wc-block-components-totals-item__value {
+		font-family: var(--font-head);
+		font-size: 24px;
+		font-weight: 700;
+	}
+
+	.wc-block-components-totals-item__description {
+		color: var(--text-muted);
+	}
+
+	.wc-block-components-button:not(.is-link, .wc-block-components-drawer__close) {
+		min-height: 0;
+		padding: 14px 18px;
+		border-radius: var(--btn-radius);
+		font-family: var(--font-body);
+		font-size: 15px;
+		font-weight: 700;
+		line-height: 1;
+		text-decoration: none;
+
+		&.outlined {
+			border: 1.5px solid var(--line);
+			background: transparent;
+			color: var(--text);
+		}
+
+		&.contained {
+			background: var(--primary);
+			color: var(--primary-contrast);
+		}
+	}
+}
+
+// ── Výpis: štítky kategorií ──
+.kct-shop-cats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 10px 14px;
+		border-radius: var(--chip-radius);
+		background: var(--surface);
+		box-shadow: var(--shadow-card);
+		color: var(--text);
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover {
+			color: var(--primary);
+		}
+
+		&[aria-current] {
+			background: var(--primary);
+			color: var(--primary-contrast);
+		}
+	}
+
+	.count {
+		opacity: 0.65;
+	}
+}
+
+// ── Mřížka a karta produktu (stejná karta jako výpis příspěvků) ──
+// Produktové bloky WooCommerce kreslí tutéž kartu (Kct\Features\Shop).
+// Delší selektor přebije jejich styl podle počtu sloupců, který na mobilu
+// mřížku ruší.
+ul.products,
+div.wc-block-grid[class*="-columns"] .wc-block-grid__products {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+// ── Štítky, počet a řazení na jednom řádku nad mřížkou ──
+.woocommerce:has(> .woocommerce-ordering) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 0 14px;
+
+	> * {
+		grid-column: 1 / -1;
+	}
+
+	> .kct-shop-cats {
+		grid-column: 1;
+	}
+
+	> .woocommerce-result-count {
+		grid-column: 2;
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 14px;
+	}
+
+	> .woocommerce-ordering {
+		grid-column: 3;
+		margin: 0;
+
+		select {
+			width: 270px;
+		}
+	}
+
+	> ul.products {
+		margin-top: 28px;
+	}
+}
+
+// Cena a sklad: stejné na kartě i v detailu produktu.
+.kct-product,
+.product .summary {
+
+	.price {
+		color: var(--text);
+		font-family: var(--font-head);
+		font-size: 22px;
+		font-weight: 700;
+		white-space: nowrap;
+
+		del {
+			margin-right: 6px;
+			color: var(--text-muted);
+			font-size: 0.62em;
+			font-weight: 500;
+		}
+
+		ins {
+			text-decoration: none;
+		}
+	}
+
+	.stock {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0;
+		color: #0b6b35;
+		font-size: 13px;
+		font-weight: 700;
+		white-space: nowrap;
+
+		&::before {
+			content: "";
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: currentcolor;
+		}
+
+		&.out-of-stock {
+			color: var(--text-muted);
+		}
+	}
+}
+
+.kct-product {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--radius-card);
+	background: var(--surface);
+	box-shadow: var(--shadow-card);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+	&:hover {
+		transform: translateY(-3px);
+	}
+
+	&__media {
+		position: relative;
+		display: block;
+		aspect-ratio: 1;
+		background: var(--surface-alt);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&.outofstock &__media img {
+		filter: grayscale(0.6);
+		opacity: 0.55;
+	}
+
+	.onsale {
+		position: absolute;
+		top: 12px;
+		left: 12px;
+		z-index: 1;
+		padding: 6px 10px;
+		border-radius: var(--chip-radius);
+		// Barvy odznaku dopočítává skript bloku a píše je inline.
+		background: var(--kct-red) !important;
+		color: #fff !important;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	&__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 10px;
+		padding: 20px 24px 24px;
+	}
+
+	&__cat {
+		color: var(--primary);
+		font-size: 12.5px;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	&__title {
+		margin: 0;
+		font-family: var(--font-head);
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1.15;
+		text-transform: uppercase;
+
+		// .kct-product navíc, aby přebilo podtržení odkazů v .entry-content li.
+		.kct-product & a {
+			color: var(--text);
+			text-decoration: none;
+
+			&:hover {
+				color: var(--primary);
+			}
+		}
+	}
+
+	&__buy {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		margin-top: auto;
+		padding-top: 6px;
+	}
+
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 12px;
+	}
+
+	.button {
+		box-sizing: border-box;
+		width: 100%;
+
+		&.loading {
+			cursor: wait;
+			opacity: 0.6;
+		}
+
+		// Po přidání do košíku: fajfka v tlačítku, pod ním „Zobrazit košík“.
+		&.added::before {
+			content: "";
+			flex: 0 0 auto;
+			width: 16px;
+			height: 16px;
+			background: currentcolor;
+			// stylelint-disable-next-line function-url-quotes -- data URI s mezerami.
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+	}
+
+	.added_to_cart {
+		align-self: center;
+		color: var(--primary);
+		font-size: 14px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+}
+
+// ── Mobil ──
+@media (max-width: $medium-screen) {
+
+	.kct-shop-cats {
+		flex-wrap: nowrap;
+		margin: 0 -16px;
+		padding: 4px 16px 10px;
+		overflow-x: auto;
+	}
+
+	ul.products,
+	div.wc-block-grid[class*="-columns"] .wc-block-grid__products {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.woocommerce:has(> .woocommerce-ordering) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 14px 12px;
+
+		> .kct-shop-cats {
+			grid-column: 1 / -1;
+		}
+
+		> .woocommerce-result-count {
+			grid-column: 1;
+			font-size: 13px;
+		}
+
+		> .woocommerce-ordering {
+			grid-column: 2;
+
+			select {
+				width: 190px;
+			}
+		}
+
+		> ul.products {
+			margin-top: 4px;
+		}
+	}
+
+	.kct-product {
+
+		&__body {
+			gap: 6px;
+			padding: 12px 12px 14px;
+		}
+
+		&__cat {
+			display: none;
+		}
+
+		&__title {
+			font-size: 15px;
+		}
+
+		&__buy {
+			gap: 10px;
+		}
+
+		&__meta {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2px;
+			min-height: 44px;
+		}
+
+		.price {
+			font-size: 18px;
+		}
+
+		.stock {
+			font-size: 12px;
+		}
+
+		.button {
+			padding: 12px 6px;
+			font-size: 13px;
+		}
+
+		.onsale {
+			top: 8px;
+			left: 8px;
+		}
+	}
+}

@@ -1,0 +1,527 @@
+// Detail produktu — vzhled podle schváleného návrhu, markup WooCommerce.
+// Pravidla míří na různé prvky (galerie, varianty, záložky, hodnocení),
+// pořadí podle specifičnosti by rozházelo jejich čtení po částech stránky.
+// stylelint-disable no-descending-specificity
+
+.single-product div.product {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 0 56px;
+
+	> .woocommerce-tabs,
+	> .related,
+	> .up-sells {
+		grid-column: 1 / -1;
+	}
+
+	// Štítek slevy leží v levém horním rohu galerie.
+	> .onsale {
+		position: absolute;
+		top: 14px;
+		left: 14px;
+		z-index: 2;
+		padding: 6px 10px;
+		border-radius: var(--chip-radius);
+		background: var(--kct-red);
+		color: #fff;
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+}
+
+// ── Galerie ──
+.woocommerce-product-gallery {
+	position: relative;
+	grid-column: 1;
+	margin: 0;
+
+	.flex-viewport,
+	> .woocommerce-product-gallery__wrapper {
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.woocommerce-product-gallery__wrapper {
+		margin: 0;
+	}
+
+	// Obrázky v rozměrech WooCommerce, beze změny poměru stran.
+	.woocommerce-product-gallery__image img,
+	.woocommerce-product-gallery__image--placeholder img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.woocommerce-product-gallery__image a {
+		display: block;
+	}
+}
+
+.woocommerce-product-gallery__trigger {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--surface);
+	box-shadow: var(--shadow-card);
+	font-size: 16px;
+	text-decoration: none;
+}
+
+.flex-control-thumbs {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-card);
+		cursor: pointer;
+	}
+
+	.flex-active {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+}
+
+// ── Souhrn ──
+.single-product .summary {
+	grid-column: 2;
+
+	.product_title {
+		margin: 8px 0 0;
+		font-family: var(--font-head);
+		font-size: 44px;
+		font-weight: 700;
+		line-height: 1.05;
+		text-transform: uppercase;
+	}
+
+	> .price {
+		display: block;
+		margin: 18px 0 0;
+		color: var(--primary);
+		font-size: 34px;
+	}
+
+	> .stock {
+		margin-top: 12px;
+	}
+
+	.woocommerce-product-details__short-description {
+		margin: 12px 0 0;
+		color: var(--text-muted);
+		font-size: 16px;
+		line-height: 1.7;
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	// Třídu .cart má i karta bloku Rozcestník, její vzhled se tu ruší.
+	form.cart {
+		display: block;
+		width: auto;
+		margin-top: 26px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		transition: none;
+
+		&:hover {
+			transform: none;
+		}
+	}
+
+	// Jednoduchý produkt: množství a tlačítko na řádku. U variant totéž
+	// platí pro řádek pod výběrem.
+	form.cart:not(.variations_form),
+	.woocommerce-variation-add-to-cart {
+		display: flex;
+		align-items: stretch;
+		gap: 14px;
+	}
+
+	.quantity .qty {
+		box-sizing: border-box;
+		width: 90px;
+		height: 100%;
+		min-height: 44px;
+		text-align: center;
+	}
+
+	.single_add_to_cart_button.disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+
+	.variations {
+		margin: 0 0 18px;
+		border-collapse: collapse;
+
+		tr {
+			display: grid;
+			grid-template-columns: 96px minmax(0, 1fr);
+			align-items: center;
+			gap: 14px;
+		}
+
+		tr + tr {
+			margin-top: 12px;
+		}
+
+		th,
+		td {
+			padding: 0;
+			border: 0;
+			text-align: left;
+		}
+
+		label {
+			font-size: 13.5px;
+			font-weight: 700;
+		}
+
+		.value {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+		}
+
+		select {
+			flex: 0 1 260px;
+			min-width: 0;
+			min-height: 44px;
+		}
+
+		.reset_variations {
+			font-size: 13.5px;
+			font-weight: 700;
+		}
+	}
+
+	.single_variation {
+		padding: 16px 0 14px;
+		border-top: 1px solid var(--line);
+
+		&:empty {
+			display: none;
+		}
+
+		.woocommerce-variation-price,
+		.woocommerce-variation-availability {
+			display: inline-block;
+			margin-right: 16px;
+			vertical-align: middle;
+		}
+
+		.price {
+			font-size: 24px;
+		}
+
+		.woocommerce-variation-description p {
+			margin: 0 0 8px;
+			color: var(--text-muted);
+		}
+	}
+
+	.product_meta {
+		margin-top: 30px;
+		padding-top: 16px;
+		border-top: 1px solid var(--line);
+		color: var(--text-muted);
+		font-size: 14px;
+		line-height: 1.9;
+
+		> span {
+			display: block;
+		}
+
+		.sku {
+			color: var(--text);
+			font-weight: 700;
+		}
+	}
+}
+
+// ── Záložky ──
+.woocommerce-tabs {
+	margin-top: 56px;
+
+	.tabs {
+		display: flex;
+		gap: 28px;
+		margin: 0;
+		padding: 0;
+		border-bottom: 1px solid var(--line);
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+
+		// `li a`, aby přebilo podtržení odkazů v .entry-content li.
+		li a {
+			display: block;
+			margin-bottom: -1px;
+			padding: 14px 0;
+			border-bottom: 3px solid transparent;
+			color: var(--text-faint);
+			font-size: 13.5px;
+			font-weight: 800;
+			letter-spacing: 0.05em;
+			text-decoration: none;
+			text-transform: uppercase;
+		}
+
+		li a:hover,
+		.active a {
+			color: var(--text);
+		}
+
+		.active a {
+			border-color: var(--primary);
+		}
+	}
+
+	.panel {
+		max-width: 760px;
+		padding: 24px 0 0;
+		color: var(--text-muted);
+		font-size: 16px;
+		line-height: 1.75;
+
+		> :first-child {
+			margin-top: 0;
+		}
+	}
+}
+
+.woocommerce-product-attributes {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 10px 0;
+		border-top: 1px solid var(--line);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	th {
+		width: 200px;
+		color: var(--text);
+		font-weight: 700;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+// ── Hodnocení ──
+// Hvězdičky znakem ★, písmo hvězdiček z WooCommerce se nenačítá.
+.star-rating {
+	position: relative;
+	display: inline-block;
+	overflow: hidden;
+	width: 5.4em;
+	height: 1.1em;
+	font-size: 15px;
+	line-height: 1.1;
+	letter-spacing: 0.1em;
+
+	&::before {
+		content: "★★★★★";
+		position: absolute;
+		top: 0;
+		left: 0;
+		color: var(--line);
+	}
+
+	span {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: hidden;
+		height: 0;
+		padding-top: 1.5em;
+
+		&::before {
+			content: "★★★★★";
+			position: absolute;
+			top: 0;
+			left: 0;
+			color: var(--kct-yellow);
+		}
+	}
+}
+
+#reviews {
+
+	.commentlist {
+		margin: 0 0 24px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.commentlist li {
+		padding: 16px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.comment_container {
+		display: flex;
+		gap: 14px;
+	}
+
+	.avatar {
+		border-radius: 50%;
+	}
+
+	.meta {
+		margin: 4px 0;
+		font-size: 14px;
+	}
+
+	.woocommerce-review__author {
+		color: var(--text);
+		font-weight: 700;
+	}
+
+	.woocommerce-Reviews-title,
+	.comment-reply-title {
+		display: block;
+		margin: 0 0 12px;
+		color: var(--text);
+		font-family: var(--font-head);
+		font-size: 22px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+}
+
+// Výběr hvězdiček ve formuláři hodnocení (odkazy dodává skript WooCommerce).
+p.stars {
+	display: inline-flex;
+	margin: 0;
+
+	a {
+		position: relative;
+		display: inline-block;
+		overflow: hidden;
+		width: 1.4em;
+		height: 1.4em;
+		font-size: 22px;
+		text-indent: -999em;
+		text-decoration: none;
+
+		&::before {
+			content: "★";
+			position: absolute;
+			top: 0;
+			left: 0;
+			color: var(--line);
+			text-indent: 0;
+		}
+	}
+
+	&:hover a::before,
+	&.selected a::before {
+		color: var(--kct-yellow);
+	}
+
+	a:hover ~ a::before,
+	&.selected a.active ~ a::before {
+		color: var(--line);
+	}
+}
+
+// ── Související produkty a doplňky ──
+.single-product div.product > .related,
+.single-product div.product > .up-sells {
+	padding: 56px 0 0;
+
+	> h2 {
+		margin: 0 0 24px;
+	}
+}
+
+@media (max-width: $large-screen) {
+
+	.single-product div.product {
+		gap: 0 32px;
+	}
+
+	.single-product .summary .product_title {
+		font-size: 36px;
+	}
+}
+
+@media (max-width: $medium-screen) {
+
+	.single-product div.product {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.woocommerce-product-gallery,
+	.single-product .summary {
+		grid-column: 1;
+	}
+
+	.single-product .summary {
+		margin-top: 24px;
+
+		.product_title {
+			font-size: 30px;
+		}
+
+		> .price {
+			font-size: 28px;
+		}
+	}
+
+	.woocommerce-tabs {
+		margin-top: 40px;
+
+		.tabs {
+			margin: 0 -16px;
+			padding: 0 16px;
+			overflow-x: auto;
+			white-space: nowrap;
+		}
+	}
+
+	.woocommerce-product-attributes th {
+		width: 40%;
+	}
+
+	.single-product div.product > .related,
+	.single-product div.product > .up-sells {
+		padding-top: 40px;
+	}
+}

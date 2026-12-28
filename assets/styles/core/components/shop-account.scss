@@ -1,0 +1,407 @@
+// Účet, formuláře a hlášky obchodu — jen tokeny a vzory šablony.
+
+// Zobrazení hesla: tlačítko s okem uvnitř pole (přidává ho skript WooCommerce).
+.password-input {
+	position: relative;
+	display: block;
+
+	.input-text {
+		padding-right: 48px;
+	}
+}
+
+.show-password-input {
+	position: absolute;
+	top: 50%;
+	right: 4px;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--text-muted);
+	transform: translateY(-50%);
+
+	&::before {
+		content: "";
+		display: block;
+		width: 20px;
+		height: 20px;
+		margin: auto;
+		background: currentcolor;
+		// stylelint-disable-next-line function-url-quotes -- data URI s mezerami.
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	&.display-password::before {
+		// stylelint-disable-next-line function-url-quotes -- data URI s mezerami.
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+	}
+
+	&:hover {
+		color: var(--text);
+		transform: translateY(-50%);
+		filter: none;
+	}
+}
+
+// ── Formuláře obchodu: popisek nad polem jako v členské přihlášce ──
+.woocommerce-form-row,
+.woocommerce form .form-row {
+	margin: 0 0 16px;
+
+	> label:not(.woocommerce-form__label-for-checkbox) {
+		display: block;
+		margin: 0 0 7px;
+		color: var(--text);
+		font-size: 13.5px;
+		font-weight: 700;
+	}
+
+	.required {
+		color: var(--kct-red);
+		text-decoration: none;
+	}
+
+	.input-text,
+	select {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 44px;
+	}
+}
+
+.woocommerce-form__label-for-checkbox {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--text);
+	font-size: 14.5px;
+	font-weight: 600;
+	cursor: pointer;
+
+	input {
+		width: 20px;
+		height: 20px;
+		margin: 0;
+		accent-color: var(--primary);
+	}
+}
+
+// Výběr země (selectWoo z WooCommerce) stejně vysoký jako ostatní pole.
+.select2-container--default .select2-selection--single {
+	display: flex;
+	align-items: center;
+	height: 44px;
+	border: 1px solid var(--field-border);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+
+	.select2-selection__rendered {
+		padding-left: 14px;
+		color: var(--text);
+		font-size: 15px;
+	}
+
+	.select2-selection__arrow {
+		top: 0;
+		right: 8px;
+		height: 42px;
+	}
+}
+
+// Změna hesla v detailech účtu: panel místo výchozího rámečku prohlížeče.
+.woocommerce-EditAccountForm {
+
+	fieldset {
+		margin: 24px 0;
+		padding: 18px 20px 4px;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+	}
+
+	legend {
+		padding: 0 6px;
+		font-weight: 700;
+	}
+
+	em {
+		display: block;
+		margin-top: 6px;
+		color: var(--text-muted);
+		font-size: 13px;
+		font-style: normal;
+	}
+}
+
+// ── Můj účet: přihlášení v panelu ──
+.woocommerce:has(> .woocommerce-form-login) {
+	box-sizing: border-box;
+	max-width: 480px;
+	padding: 28px 30px 30px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--surface);
+
+	> h2 {
+		margin: 0 0 16px;
+		font-family: var(--font-head);
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.2;
+		text-transform: uppercase;
+	}
+}
+
+.woocommerce-form-login {
+
+	.form-row:has(> .woocommerce-form-login__rememberme) {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 22px;
+		margin: 18px 0 0;
+	}
+
+	.woocommerce-form-login__submit {
+		width: 100%;
+	}
+
+	.lost_password {
+		margin: 16px 0 0;
+		font-size: 14px;
+		font-weight: 700;
+	}
+}
+
+// ── Přehled objednávek ──
+.woocommerce-orders-table {
+	width: 100%;
+	overflow: hidden;
+	border-collapse: collapse;
+	border-radius: var(--radius-card);
+	background: var(--surface);
+	box-shadow: var(--shadow-card);
+	font-size: 14.5px;
+
+	thead th {
+		padding: 14px 20px;
+		background: var(--surface-alt);
+		color: var(--text-faint);
+		font-size: 11px;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-align: left;
+		text-transform: uppercase;
+	}
+
+	tbody td,
+	tbody th {
+		padding: 14px 20px;
+		border-top: 1px solid var(--line);
+		font-weight: 400;
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	tbody th a {
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	.woocommerce-orders-table__header-order-actions,
+	.woocommerce-orders-table__cell-order-actions {
+		text-align: right;
+	}
+
+	.woocommerce-button {
+		padding: 10px 18px;
+		border-color: var(--line);
+		background: transparent;
+		color: var(--text);
+		font-size: 14px;
+	}
+}
+
+// ── Můj účet: navigace vlevo, obsah vpravo ──
+.woocommerce:has(> .woocommerce-MyAccount-navigation) {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	align-items: start;
+	gap: 36px;
+
+	> .woocommerce-notices-wrapper {
+		grid-column: 1 / -1;
+	}
+}
+
+.woocommerce-MyAccount-navigation {
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	// `li a`, aby přebilo podtržení odkazů v .entry-content li. Jiné odkazy
+	// než v tabulce objednávek, pořadí nehraje roli.
+	// stylelint-disable-next-line no-descending-specificity
+	li a {
+		display: block;
+		padding: 11px 14px;
+		border-radius: var(--radius-sm);
+		color: var(--text);
+		font-size: 15px;
+		font-weight: 600;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--primary);
+		}
+
+		&[aria-current] {
+			background: var(--surface);
+			box-shadow: var(--shadow-card);
+			color: var(--primary);
+			font-weight: 700;
+		}
+	}
+}
+
+.woocommerce-MyAccount-content > :first-child {
+	margin-top: 0;
+}
+
+.kct-status {
+	padding: 5px 11px;
+	border-radius: 999px;
+	background: var(--surface-alt);
+	color: var(--text-muted);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	&--pending,
+	&--on-hold {
+		background: #fff4cc;
+		color: #6b5100;
+	}
+
+	&--processing {
+		background: #e6f4ec;
+		color: #0b6b35;
+	}
+
+	&--completed {
+		background: color-mix(in srgb, var(--primary) 10%, #fff);
+		color: var(--primary);
+	}
+}
+
+// ── Hlášky obchodu (přidáno do košíku, chyby, upozornění) ──
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 18px;
+	margin: 0 0 24px;
+	padding: 14px 18px;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--primary);
+	border-radius: var(--radius-sm);
+	background: var(--surface);
+	color: var(--text);
+	font-size: 15px;
+	list-style: none;
+
+	.button {
+		order: 2;
+		margin-left: auto;
+		padding: 10px 18px;
+		font-size: 14px;
+	}
+}
+
+.woocommerce-message {
+	border-left-color: var(--kct-green);
+}
+
+.woocommerce-error {
+	flex-direction: column;
+	align-items: flex-start;
+	border-left-color: var(--kct-red);
+}
+
+@media (max-width: $medium-screen) {
+
+	.woocommerce:has(> .woocommerce-form-login) {
+		padding: 18px 16px 20px;
+	}
+
+	.woocommerce:has(> .woocommerce-MyAccount-navigation) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+
+	.woocommerce-MyAccount-navigation ul {
+		flex-flow: row nowrap;
+		margin: 0 -16px;
+		padding: 4px 16px 10px;
+		overflow-x: auto;
+	}
+
+	.woocommerce-MyAccount-navigation a {
+		white-space: nowrap;
+	}
+
+	// Objednávky na mobilu: každá jako karta, popisky z data-title.
+	.woocommerce-orders-table {
+
+		thead {
+			display: none;
+		}
+
+		tbody tr {
+			display: block;
+			padding: 6px 0;
+			border-top: 1px solid var(--line);
+
+			&:first-child {
+				border-top: 0;
+			}
+		}
+
+		tbody td,
+		tbody th {
+			display: block;
+			padding: 8px 16px;
+			border-top: 0;
+			text-align: right;
+
+			&::before {
+				content: attr(data-title);
+				float: left;
+				margin-right: 12px;
+				line-height: 1.9;
+				color: var(--text-faint);
+				font-size: 11px;
+				font-weight: 800;
+				letter-spacing: 0.1em;
+				text-align: left;
+				text-transform: uppercase;
+			}
+		}
+
+		.woocommerce-orders-table__cell-order-actions::before {
+			content: none;
+		}
+	}
+}

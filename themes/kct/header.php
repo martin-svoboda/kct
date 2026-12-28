@@ -115,6 +115,17 @@ $secondary_logo = get_theme_mod( 'secondary_logo', '' );
 			</div><!-- .site-nav -->
 
 			<?php
+			// Košík obchodu (blok Mini košík, vysouvá se z boku) dodává plugin,
+			// jen když obchod má produkty. V režimu „Již brzy“ ho nepřihlášený nevidí.
+			$kct_mini_cart = apply_filters( 'kct_header_cart', '' );
+			if ( $kct_mini_cart ) :
+				?>
+				<div class="header-cart">
+					<?php echo $kct_mini_cart; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup of a WooCommerce block. ?>
+				</div>
+			<?php endif; ?>
+
+			<?php
 				if ( $kct_membership_url || $secondary_logo ) : ?>
 					<div class="site-header__right-column">
 						<?php if ( $kct_membership_url ) : ?>
